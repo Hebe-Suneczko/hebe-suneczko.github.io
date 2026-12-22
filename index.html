@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sunyuxin Hebe portfolio</title>
+<meta name="claude:search" content="Homepage draft for a designer and developer portfolio. A near-black page where thousands of coloured 3D particles form a rolling wave and gather into a duck logo that follows the pointer. Visitors filter 17 game, UI and web projects in a list of large glowing titles that bend and blur at the screen edges, see a cover on hover, then scroll through a full-screen bio whose letters light up and scatter.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700&family=Space+Grotesk:wght@300&family=Inter+Tight:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<div id="intro" role="dialog" aria-label="Welcome" hidden>
+  <p class="corner" aria-hidden="true">Portfolio<br><span id="day"></span></p>
+  <p class="corner right" aria-hidden="true"><span id="clock"></span><br><span id="zone"></span></p>
+  <div class="gate">
+    <p id="word">Sunyuxin Hebe</p>
+    <button id="enter" type="button"><span>Enter</span><span aria-hidden="true">→</span></button>
+    <p class="sub">Move the mouse, the duck looks back</p>
+  </div>
+  <pre id="boot" aria-hidden="true"></pre>
+</div>
+<div id="flash" aria-hidden="true"></div>
+
+<header>
+  <nav aria-label="Main"><a href="#top">Main</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Get in touch</a></nav>
+</header>
+
+<main id="home">
+  <section id="top" class="hero">
+    <a id="note" class="note" href="#work"></a>
+    <div class="lead">
+      <h1><span>Sunyuxin</span> <span>Hebe</span></h1>
+      <p>Technical artist and game web engineer, connecting art with code across games, 3D, interfaces and the web.</p>
+      <p class="hint" id="hint">Hold to scatter, release to gather</p>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="bar">
+      <h2 class="unseen">Work</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    </div>
+    <div id="projects"></div>
+    <figure id="peek" aria-hidden="true"><img alt=""><figcaption></figcaption></figure>
+  </section>
+
+  <section id="skills">
+    <dl>
+      <div><dt>Games and 3D</dt><dd>Unity, Unreal Engine, C++, Blender, shaders, VFX, level design, environments, textures, concept art</dd></div>
+      <div><dt>UI/UX and graphic</dt><dd>User research, information architecture, wireframes, Figma prototypes, game UI</dd></div>
+      <div><dt>Web development</dt><dd>TypeScript, JavaScript, three.js, WebGL, PixiJS, GSAP, HTML, CSS</dd></div>
+    </dl>
+  </section>
+
+  <section id="about" aria-label="About">
+    <div class="pin">
+      <p id="story">Hi! I'm Sunyuxin Hebe, a <b>technical artist</b> and <b>game web engineer</b> in Warsaw, driven by a love for gaming and game-making. I have been making games for <b>more than 15 years</b>, and my superpower is <b>art × code</b>.<span class="more"> I studied multimedia design at Northumbria University, and I have been moving between pictures and programs ever since.</span> I started in Beijing as an artist on <b>High Noon</b> and grew into its Lead Artist, helping the game reach number one among free apps in more than 50 countries.<span class="more"> I led its UX and UI, modelled and textured the guns, built particle effects, and drew costumes, items and ads for Western and Arab markets.</span> In Shenzhen I created environments and levels for the Chinese edition of <b>Temple Run</b>.<span class="more"> We filled its paths and obstacles with themes from Chinese culture, and I became Lead Concept Artist there.</span> In Kuala Lumpur I painted concepts and textured stages, props and characters for <b>Street Fighter V</b>, <b>Marvel vs. Capcom: Infinite</b> and Agents of Mayhem.<span class="more"> That was big console work for Xbox One, PlayStation 4 and PC, and it brought me to custom shaders in Unreal Engine 4.</span> Then I moved closer to code: <b>Unity</b> worlds and shaders for machine learning simulators, interactive stories and the Steam game Ankh, interfaces for AI-powered mobile games, and a multiplayer shooter in <b>Unreal Engine</b> and C++.<span class="more"> As a <b>technical artist</b> I have built an urban drone flight, a driving cycle that runs from day to night, and a car chase seen in thermal and in colour. For the interactive stories I blocked out the places, scripted how each level unfolds, and put together the cinematics, the effects and the sound. For my own shooter I wrote the weapons, the pickups and the lag compensation that keeps a match fair. I also built a digital twin of a car factory, and a small physics game for Teacher's Day. Along the way I earned nanodegrees in front end development and user experience, and became a Certified ScrumMaster.</span> Today, at Moon Active, I build HTML5 games for Jelly Busters and Travel Town from the first brief to the final build, with <b>TypeScript, three.js and PixiJS</b>.<span class="more"> In seven months I have shipped or contributed to more than 30 playable games and variations, every one of them under five megabytes. There is a spiral shooter with a dragon boss, a level you design yourself, and a winter dinner where the dishes slide and merge.</span> I write the gameplay, shape the look, tune the <b>game feel</b> and make tools that help designers work faster, with <b>AI</b> as part of my daily workflow.<span class="more"> One of those tools is a tuning panel with 180 controls, so a designer can restyle a game without new art or new code. I plan first, direct AI agents through the build, then review the code and test it myself. I care about small things: how long a tap glows, how a hand eases towards a card, how a game runs on a real phone. Being a <b>technical artist</b> means I can talk with artists and with engineers, and turn an idea into something you can touch.</span> Away from the screen, I find ideas in travel: riding a motorbike in Malaysia, sharing hotpot in Inner Mongolia, diving with friends, learning to climb. I keep an open heart and mind, with unbounded curiosity about the universe.<span class="more"> If you are looking for a <b>game web engineer</b> who also paints, or a <b>technical artist</b> who also ships code, we are a good match.</span> <b>Let's make something together.</b></p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Have a project in mind?</h2>
+    <p><a href="mailto:sunyuxinhebe@gmail.com">sunyuxinhebe@gmail.com</a></p>
+    <p class="links"><a href="https://www.linkedin.com/in/hebesun/">LinkedIn</a> <a href="https://github.com/Hebe-Suneczko">GitHub</a></p>
+  </section>
+</main>
+
+<main id="case" hidden></main>
+
+<dialog id="play" aria-labelledby="play-name">
+  <div class="bar"><b id="play-name"></b><button type="button" id="play-close">Close</button></div>
+  <div class="stage"></div>
+  <div class="end" hidden><button type="button" id="play-again">Play again</button><a id="play-store" target="_blank" rel="noopener"></a></div>
+</dialog>
+<template id="locked">
+  <form class="unlock">
+    <svg class="lock" viewBox="3.5 .8 17 21.2" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="10" width="16" height="12" rx="2.5" fill="currentColor"/></svg>
+    <h1 tabindex="-1"></h1>
+    <label for="password">Enter the password to open this project</label>
+    <div><input id="password" name="password" type="password" autocomplete="off" required><button type="submit">Open</button></div>
+    <p role="status"></p>
+  </form>
+</template>
+<template id="tokyo-survival">
+  <article>
+    <div class="top">
+      <video src="work/tokyo/hero.mp4" poster="work/tokyo/hero.jpg" muted loop playsinline aria-label="Third-person gameplay on a Tokyo street lined with cherry trees"></video>
+      <h1 tabindex="-1"><span>Tokyo</span> <span>Survival</span></h1>
+    </div>
+    <div class="facts">
+      <p class="big">A multiplayer online shooter, programmed in Unreal Engine with C++.</p>
+      <dl>
+        <div><dt>Role</dt><dd>Game programming</dd></div>
+        <div><dt>Year</dt><dd>2024</dd></div>
+        <div><dt>Tools</dt><dd>Unreal Engine, C++</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>One match, two screens</h2>
+      <p>The large window runs the server. The small one is a second player joined as a client, so every move and shot can be checked from both sides at once.</p>
+      <video src="work/tokyo/full.mp4" poster="work/tokyo/full.jpg" controls playsinline preload="none" aria-label="Full gameplay demo, 1 minute 24 seconds"></video>
+    </section>
+    <section class="clips">
+      <figure><video src="work/tokyo/aim.mp4" poster="work/tokyo/aim.jpg" muted loop playsinline></video><figcaption><b>Aim and fire</b>The camera pulls in over the shoulder and the character slows down.</figcaption></figure>
+      <figure><video src="work/tokyo/move.mp4" poster="work/tokyo/move.jpg" muted loop playsinline></video><figcaption><b>Third-person movement</b>The camera follows close behind as the character runs through the street.</figcaption></figure>
+      <figure><video src="work/tokyo/client.mp4" poster="work/tokyo/client.jpg" muted loop playsinline></video><figcaption><b>The client's view</b>The same match, seen by the second player.</figcaption></figure>
+    </section>
+    <section class="code">
+      <h2>How aiming stays in sync</h2>
+      <ol>
+        <li><p><b>The server decides.</b> The player's request runs on the server, which sets the aiming state and the walking speed.</p>
+<pre tabindex="0">void UCombatComponent::ServerSetAiming_Implementation(bool bIsAiming)
+{
+    bAiming = bIsAiming;
+    if (Character)
+    {
+        Character->GetCharacterMovement()->MaxWalkSpeed = bIsAiming ? AimWalkSpeed : BaseWalkSpeed;
+    }
+}</pre></li>
+        <li><p><b>Every player receives it.</b> The equipped weapon and the aiming state are replicated to all clients.</p>
+<pre tabindex="0">void UCombatComponent::GetLifetimeReplicatedProps(TArray&lt;FLifetimeProperty>&amp; OutLifetimeProps) const
+{
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+    DOREPLIFETIME(UCombatComponent, EquippedWeapon);
+    DOREPLIFETIME(UCombatComponent, bAiming);
+}</pre></li>
+        <li><p><b>Each client reacts.</b> When the weapon arrives, the character turns to follow the camera.</p>
+<pre tabindex="0">void UCombatComponent::OnRep_EquippedWeapon()
+{
+    if (EquippedWeapon &amp;&amp; Character)
+    {
+        Character->GetCharacterMovement()->bOrientRotationToMovement = false;
+        Character->bUseControllerRotationYaw = true;
+    }
+}</pre></li>
+      </ol>
+    </section>
+    <img class="still" src="work/tokyo/still.jpg" alt="Aiming at another player in front of a cherry tree" loading="lazy">
+  </article>
+</template>
+<!-- pages -->
+<template id="gaxos">
+  <article>
+    <div class="top">
+      <img src="work/gaxos/01.jpg" width="1920" height="1080" alt="Two fleets of spaceships firing at each other above a planet">
+      <h1 tabindex="-1" style="--len:11"><span>Gaxos</span> <span>Mobile Game</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">A mobile gaming platform powered by AI and blockchain, with many casual games in one shared universe.</p></div>
+      <dl>
+        <div><dt>Role</dt><dd>UI/UX design</dd></div>
+        <div><dt>Year</dt><dd>2024</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>The platform in motion</h2>
+      <p>Every game is its own experience. Playing earns achievements and experience points, and those build up the avatar you take with you across the platform.</p>
+      <video src="work/gaxos/reel.mp4" poster="work/gaxos/reel.jpg" width="1246" height="900" controls playsinline preload="none" aria-label="Gaxos reel with ship designs, game logos, websites and app screens, 21 seconds"></video>
+    </section>
+    <section class="wide">
+      <h2>Ship design</h2>
+      <p>Five ships for the space battle game.</p>
+      <div class="row tall" style="--sum:5.000" tabindex="0" role="group" aria-label="Ship design">
+        <figure style="--r:1.000"><img src="work/gaxos/02.webp" width="900" height="900" alt="Spaceship design, first of five" loading="lazy"></figure>
+        <figure style="--r:1.000"><img src="work/gaxos/03.webp" width="900" height="900" alt="Spaceship design, second of five" loading="lazy"></figure>
+        <figure style="--r:1.000"><img src="work/gaxos/04.webp" width="900" height="900" alt="Spaceship design, third of five" loading="lazy"></figure>
+        <figure style="--r:1.000"><img src="work/gaxos/05.webp" width="900" height="900" alt="Spaceship design, fourth of five" loading="lazy"></figure>
+        <figure style="--r:1.000"><img src="work/gaxos/06.webp" width="900" height="900" alt="Spaceship design, fifth of five" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>Information architecture</h2>
+      <p>I started on paper, then drew the full path through the game as a flow chart.</p>
+      <img src="work/gaxos/07.jpg" width="1920" height="1101" alt="Paper sketches next to a flow of screens" loading="lazy">
+    </section>
+    <section class="wide">
+      <img src="work/gaxos/08.jpg" width="1920" height="1182" alt="Flow chart of the game" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>Wireframes and interaction</h2>
+      <p>The flow became clickable wireframes in Figma.</p>
+      <img src="work/gaxos/09.jpg" width="1920" height="1062" alt="Figma wireframes joined by interaction lines" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>High-fidelity design</h2>
+      <p>The final screens, tested with the team.</p>
+      <img src="work/gaxos/10.jpg" width="1920" height="1721" alt="High-fidelity screens laid out in Figma" loading="lazy">
+    </section>
+    <section class="wide slim">
+      <h2>Battleships website</h2>
+      <p>The landing page for the Battleships game, from top to bottom.</p>
+      <img src="work/gaxos/11.jpg" width="1920" height="6976" alt="The full Battleships landing page" loading="lazy">
+    </section>
+  </article>
+</template>
+<template id="mobile-graphic-project">
+  <article>
+    <div class="top">
+      <img src="work/bread/01.jpg" width="1920" height="1440" alt="Summer promotion cards on a blue background">
+      <h1 tabindex="-1" style="--len:15"><span>Mobile</span> <span>Graphic Project</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">A summer promotion for WITHWHEAT, a leading bread company based in Beijing.</p>
+        <a class="go" href="https://www.withwheat.com/" target="_blank" rel="noopener">Visit WITHWHEAT ↗</a></div>
+      <dl>
+        <div><dt>Role</dt><dd>Summer promotion design</dd></div>
+        <div><dt>Year</dt><dd>2023</dd></div>
+        <div><dt>Client</dt><dd>WITHWHEAT</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>One summer, three colours</h2>
+      <p>The promotion page on phones, with a colour for each part of the campaign.</p>
+      <img src="work/bread/02.jpg" width="1920" height="1230" alt="Phones showing the promotion page on green" loading="lazy">
+    </section>
+    <section class="wide">
+      <div class="row" style="--sum:3.122">
+        <figure style="--r:1.561"><img src="work/bread/03.jpg" width="1920" height="1230" alt="Phones showing the promotion page on beige" loading="lazy"></figure>
+        <figure style="--r:1.561"><img src="work/bread/04.jpg" width="1920" height="1230" alt="Phones showing the promotion page on orange" loading="lazy"></figure>
+      </div>
+    </section>
+  </article>
+</template>
+<template id="concept-for-trellis">
+  <article>
+    <div class="top">
+      <img src="work/trellis/01.jpg" width="1920" height="784" alt="A wooden house on a green cliff above the sea">
+      <h1 tabindex="-1" style="--len:11"><span>Concept</span> <span>for Trellis</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">A concept for the player home in Yule, a social dungeon crawler about virtual identity, growing stronger and collecting cosmetics.</p></div>
+      <dl>
+        <div><dt>Role</dt><dd>Game concept</dd></div>
+        <div><dt>Year</dt><dd>2022</dd></div>
+        <div><dt>Game</dt><dd>Yule</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>A place to land</h2>
+      <p>You play a lost traveller from distant lands who has mysteriously arrived in Yule. Your first ground is a fragmented piece of land, ready to be developed and inhabited.</p>
+      <video src="work/trellis/home.mp4" poster="work/trellis/home.jpg" width="1200" height="720" muted loop playsinline preload="none" aria-label="Waves moving around the house on the cliff"></video>
+    </section>
+    <section class="wide">
+      <h2>Three lands</h2>
+      <p>After the cliff by the sea, the same idea moved to a flooded forest and a desert.</p>
+      <video src="work/trellis/forest.mp4" poster="work/trellis/forest.jpg" width="1200" height="720" muted loop playsinline preload="none" aria-label="Moving through a blue forest with a river and stepping stones"></video>
+    </section>
+    <section class="wide">
+      <div class="row" style="--sum:4.300">
+        <figure style="--r:1.619"><img src="work/trellis/02.jpg" width="1920" height="1186" alt="Concept painting of the blue forest" loading="lazy"><figcaption><b>Forest</b>A river, stepping stones and old trees.</figcaption></figure>
+        <figure style="--r:2.682"><img src="work/trellis/03.jpg" width="1920" height="716" alt="Concept painting of a desert" loading="lazy"><figcaption><b>Desert</b>A dry, open version of the same world.</figcaption></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>Finding ideas quickly</h2>
+      <p>Fast AI generation, based on the concept, gave us inspiration for shapes and mood before we settled on a direction.</p>
+      <div class="row" style="--sum:3.363">
+        <figure style="--r:1.681"><img src="work/trellis/04.jpg" width="1920" height="1142" alt="Sheet of small grey concept images" loading="lazy"></figure>
+        <figure style="--r:1.681"><img src="work/trellis/05.jpg" width="1920" height="1142" alt="Sheet of small blue concept images" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <div class="row" style="--sum:3.478">
+        <figure style="--r:1.090"><img src="work/trellis/06.jpg" width="1920" height="1761" alt="Sheet of small temple images" loading="lazy"></figure>
+        <figure style="--r:2.388"><img src="work/trellis/07.jpg" width="1920" height="804" alt="Three sketches of the player home" loading="lazy"></figure>
+      </div>
+    </section>
+  </article>
+</template>
+<template id="miami-english">
+  <article>
+    <div class="top">
+      <img src="work/miami/01.jpg" width="1920" height="934" alt="Sunset over a city street with palm trees">
+      <h1 tabindex="-1" style="--len:7"><span>Miami</span> <span>English</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">A story-based game for learning languages, with a virtual teacher in the leading role.</p></div>
+      <dl>
+        <div><dt>Role</dt><dd>Environment and level design, Unity technical art</dd></div>
+        <div><dt>Year</dt><dd>2022</dd></div>
+        <div><dt>Tools</dt><dd>Unity</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>A bridge between art and code</h2>
+      <p>I worked inside Unity on scenes, prefabs, animation and visual effects. I took the art assets, gave them what they needed to work in the game, and connected technology, game design and the visual goals of the project.</p>
+      <video src="work/miami/game.mp4" poster="work/miami/game.jpg" width="1534" height="900" controls playsinline preload="none" aria-label="A round of the word sorting game, 31 seconds"></video>
+    </section>
+    <section class="wide">
+      <h2>The city</h2>
+      <div class="row tall" style="--sum:1.620" tabindex="0" role="group" aria-label="The city">
+        <figure style="--r:0.487"><video src="work/miami/02.mp4" poster="work/miami/02.jpg" width="624" height="1280" muted loop playsinline preload="none" aria-label="City street by day"></video><figcaption><b>City by day</b>Level design and scene setup in Unity.</figcaption></figure>
+        <figure style="--r:0.566"><video src="work/miami/04.mp4" poster="work/miami/04.jpg" width="480" height="848" muted loop playsinline preload="none" aria-label="The same city at night"></video><figcaption><b>City at night</b>Baked lightmaps and an optimised scene.</figcaption></figure>
+        <figure style="--r:0.566"><video src="work/miami/03.mp4" poster="work/miami/03.jpg" width="480" height="848" muted loop playsinline preload="none" aria-label="Falling cherry blossom"></video><figcaption><b>Cherry blossom</b>2D animation and effects.</figcaption></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>3D user interface</h2>
+      <p>Questions and answers are part of the scene, not a flat layer on top.</p>
+      <div class="row tall" style="--sum:0.975" tabindex="0" role="group" aria-label="3D user interface">
+        <figure style="--r:0.487"><video src="work/miami/05.mp4" poster="work/miami/05.jpg" width="624" height="1280" muted loop playsinline preload="none" aria-label="Quiz with a 3D interface"></video></figure>
+        <figure style="--r:0.487"><video src="work/miami/06.mp4" poster="work/miami/06.jpg" width="624" height="1280" muted loop playsinline preload="none" aria-label="Laboratory with a 3D interface"></video></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <div class="row" style="--sum:3.636">
+        <figure style="--r:1.818"><video src="work/miami/07.mp4" poster="work/miami/07.jpg" width="1280" height="704" muted loop playsinline preload="none" aria-label="Pool with moving water"></video><figcaption><b>Water</b>A custom water shader.</figcaption></figure>
+        <figure style="--r:1.818"><video src="work/miami/08.mp4" poster="work/miami/08.jpg" width="1280" height="704" muted loop playsinline preload="none" aria-label="Terrace level"></video><figcaption><b>Terrace</b>Level design.</figcaption></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>The garden</h2>
+      <img src="work/miami/09.jpg" width="1920" height="934" alt="Garden scene seen as a small diorama" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>Learning by story</h2>
+      <p>The game uses the Łukasiewicz learning method. Machine learning builds a personal vocabulary for each player, in a system called SENSEI.</p>
+      <img src="work/miami/10.jpg" width="1920" height="962" alt="Park level seen from above, with its paths and houses" loading="lazy">
+    </section>
+  </article>
+</template>
+<template id="stories">
+  <article>
+    <div class="top">
+      <video src="work/stories/hero.mp4" poster="work/stories/hero.jpg" width="960" height="720" muted loop playsinline preload="none" aria-label="A small pig running through a green forest"></video>
+      <h1 tabindex="-1" style="--len:7"><span>Stories</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">Fairy tales you can step into, where children meet their favourite characters.</p></div>
+      <dl>
+        <div><dt>Role</dt><dd>Level design</dd></div>
+        <div><dt>Year</dt><dd>2021</dd></div>
+        <div><dt>Tools</dt><dd>Unity, After Effects, Spine</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <img src="work/stories/01.jpg" width="1920" height="512" alt="Farm with a red barn, painted as a wide banner" loading="lazy">
+    </section>
+    <section class="wide slim">
+      <h2>We believe that stories can change the world</h2>
+      <p>People have told them around the fire for as long as we can remember.</p>
+      <img src="work/stories/02.jpg" width="1700" height="2000" alt="People around a campfire in a cave, drawing glowing animals on the wall" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>Three little pigs</h2>
+      <p>The full journey, from the farm to the wolf at the door.</p>
+      <video src="work/stories/pigs.mp4" poster="work/stories/pigs.jpg" width="960" height="720" controls playsinline preload="none" aria-label="Three little pigs, 4 minutes"></video>
+    </section>
+    <section class="wide slim">
+      <img src="work/stories/04.jpg" width="1200" height="1169" alt="The wolf outside a house" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>Goldilocks</h2>
+      <p>A walk from the sunflowers into the forest, with a fox for company.</p>
+      <video src="work/stories/goldilocks.mp4" poster="work/stories/goldilocks.jpg" width="768" height="576" controls playsinline preload="none" aria-label="Goldilocks, 2 minutes 53 seconds"></video>
+    </section>
+    <section class="wide">
+      <h2>From sketch to film</h2>
+      <p>A grandmother and a child share a story over the phone.</p>
+      <div class="row" style="--sum:3.556">
+        <figure style="--r:1.778"><video src="work/stories/animatic.mp4" poster="work/stories/animatic.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="Storyboard film, 1 minute"></video><figcaption><b>Storyboard</b>The first drawn version.</figcaption></figure>
+        <figure style="--r:1.778"><video src="work/stories/final.mp4" poster="work/stories/final.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="Finished animated film, 1 minute"></video><figcaption><b>Finished film</b>The same shots in colour.</figcaption></figure>
+      </div>
+    </section>
+  </article>
+</template>
+<template id="ankh-tower">
+  <article>
+    <div class="top">
+      <img src="work/ankh/02.jpg" width="1920" height="1082" alt="A tall tower at night">
+      <h1 tabindex="-1" style="--len:5"><span>Ankh</span> <span>Tower</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">Protect the fortress with dark magic, and build it higher floor by floor.</p>
+        <a class="go" href="https://store.steampowered.com/app/1353910/Ankh_Tower_Protect_The_Fortress_With_Dark_Magic/" target="_blank" rel="noopener">See it on Steam ↗</a></div>
+      <dl>
+        <div><dt>Role</dt><dd>Game environment art</dd></div>
+        <div><dt>Year</dt><dd>2020</dd></div>
+        <div><dt>Tools</dt><dd>Unity, HDRP</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>A tower that grows</h2>
+      <p>If the mage has enough resources, a new floor can be added during the day.</p>
+      <img src="work/ankh/03.jpg" width="1920" height="1080" alt="The tower in daylight" loading="lazy">
+    </section>
+    <section class="wide">
+      <div class="row" style="--sum:5.325">
+        <figure style="--r:1.775"><video src="work/ankh/05.mp4" poster="work/ankh/05.jpg" width="600" height="338" muted loop playsinline preload="none" aria-label="A new floor appearing"></video></figure>
+        <figure style="--r:1.775"><video src="work/ankh/06.mp4" poster="work/ankh/06.jpg" width="600" height="338" muted loop playsinline preload="none" aria-label="A new floor appearing, second view"></video></figure>
+        <figure style="--r:1.775"><video src="work/ankh/16.mp4" poster="work/ankh/16.jpg" width="600" height="338" muted loop playsinline preload="none" aria-label="The tower at night"></video></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>Every floor has a character</h2>
+      <p>Building floors is one of the main mechanics, so each one has its own colour and style. This is the concept for the set.</p>
+      <img src="work/ankh/17.jpg" width="1920" height="1350" alt="Concept sheet of the floor designs" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>The stronghold</h2>
+      <p>Stone reinforced with steel chains. It looks solid and durable, because its resistance to attack is very high.</p>
+      <img src="work/ankh/13.jpg" width="1920" height="1080" alt="Stronghold floor" loading="lazy">
+    </section>
+    <section class="wide">
+      <div class="row" style="--sum:3.553">
+        <figure style="--r:1.778"><img src="work/ankh/14.jpg" width="1920" height="1080" alt="Stronghold floor, second view" loading="lazy"></figure>
+        <figure style="--r:1.775"><video src="work/ankh/15.mp4" poster="work/ankh/15.jpg" width="600" height="338" muted loop playsinline preload="none" aria-label="The mage inside the stronghold"></video></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>The archery</h2>
+      <img src="work/ankh/10.jpg" width="1920" height="1080" alt="Archery floor in red" loading="lazy">
+    </section>
+    <section class="wide">
+      <div class="row" style="--sum:3.556">
+        <figure style="--r:1.778"><img src="work/ankh/11.jpg" width="1920" height="1080" alt="Archery floor, second view" loading="lazy"><figcaption><b>Archery</b>A closer look at the same floor.</figcaption></figure>
+        <figure style="--r:1.778"><img src="work/ankh/12.jpg" width="1920" height="1080" alt="Treasury floor" loading="lazy"><figcaption><b>Treasury</b>Where the riches are kept.</figcaption></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>The library</h2>
+      <div class="row" style="--sum:3.400">
+        <figure style="--r:1.622"><img src="work/ankh/07.jpg" width="1752" height="1080" alt="Library floor in blue" loading="lazy"></figure>
+        <figure style="--r:1.778"><img src="work/ankh/08.jpg" width="1920" height="1080" alt="Library floor, second view" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>Under attack</h2>
+      <div class="row" style="--sum:3.553">
+        <figure style="--r:1.775"><video src="work/ankh/09.mp4" poster="work/ankh/09.jpg" width="600" height="338" muted loop playsinline preload="none" aria-label="Dragon breathing fire at the tower"></video><figcaption><b>Dragon attack</b>The fiery breath, as an effect in the game.</figcaption></figure>
+        <figure style="--r:1.778"><video src="work/ankh/04.mp4" poster="work/ankh/04.jpg" width="800" height="450" muted loop playsinline preload="none" aria-label="Moving around a finished floor"></video><figcaption><b>Inside a floor</b>The floor as seen in the game.</figcaption></figure>
+      </div>
+    </section>
+  </article>
+</template>
+<template id="hiking-guide">
+  <article>
+    <div class="top">
+      <img src="work/hiking/01.jpg" width="1920" height="972" alt="Hiking Guide landing page with layered mountains">
+      <h1 tabindex="-1" style="--len:6"><span>Hiking</span> <span>Guide</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">A landing page about hiking, built by hand in plain HTML, CSS and JavaScript.</p>
+        <a class="go" href="https://hebe-suneczko.github.io/LandingPage-HikingGuide/" target="_blank" rel="noopener">Open the live page ↗</a></div>
+      <dl>
+        <div><dt>Role</dt><dd>Front-end development</dd></div>
+        <div><dt>Year</dt><dd>2020</dd></div>
+        <div><dt>Tools</dt><dd>HTML, CSS, JavaScript</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>Scrolling through</h2>
+      <p>An animated arrow invites you to scroll, and the navigation jumps to each section of the page.</p>
+      <video src="work/hiking/02.mp4" poster="work/hiking/02.jpg" width="1440" height="738" muted loop playsinline preload="none" aria-label="Scrolling through the landing page"></video>
+    </section>
+    <section class="wide slim">
+      <h2>The whole page</h2>
+      <p>The visual design is influenced by MNTN.</p>
+      <img src="work/hiking/03.jpg" width="1440" height="3451" alt="The full landing page from top to bottom" loading="lazy">
+    </section>
+  </article>
+</template>
+<template id="weather-journal">
+  <article>
+    <div class="top">
+      <video src="work/weather/01.mp4" poster="work/weather/01.jpg" width="1440" height="730" muted loop playsinline preload="none" aria-label="Weather Journal app over a swirling planet surface"></video>
+      <h1 tabindex="-1" style="--len:7"><span>Weather</span> <span>Journal</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">A web app that looks up the weather for you and keeps it as a journal entry.</p>
+        <a class="go" href="https://github.com/Hebe-Suneczko" target="_blank" rel="noopener">See my GitHub ↗</a></div>
+      <dl>
+        <div><dt>Role</dt><dd>Front-end development, API</dd></div>
+        <div><dt>Year</dt><dd>2020</dd></div>
+        <div><dt>Tools</dt><dd>JavaScript, Node.js, Express</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>Search, fetch, update</h2>
+      <p>The app asks a weather API for data, combines it with what you type and updates the page without a reload.</p>
+      <video src="work/weather/demo.mp4" poster="work/weather/demo.jpg" width="1024" height="518" muted loop playsinline preload="none" aria-label="Entering a place and getting its weather"></video>
+    </section>
+    <section class="wide">
+      <h2>Plain JavaScript on both sides</h2>
+      <p>No framework in the browser. The Fetch API talks to a small Node.js and Express server.</p>
+      <img src="work/weather/02.jpg" width="1920" height="892" alt="The server code in an editor" loading="lazy">
+    </section>
+  </article>
+</template>
+<template id="divelife">
+  <article>
+    <div class="top">
+      <img src="work/divelife/01.jpg" width="1920" height="972" alt="DiveLife blog home page">
+      <h1 tabindex="-1" style="--len:8"><span>DiveLife</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">A personal blog about diving, designed and coded as a complete website.</p>
+        <a class="go" href="https://hebe-suneczko.github.io/Personal-Blog-Website_DiveLife/" target="_blank" rel="noopener">Open the live blog ↗</a></div>
+      <dl>
+        <div><dt>Role</dt><dd>Front-end development</dd></div>
+        <div><dt>Year</dt><dd>2020</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>Two kinds of page</h2>
+      <div class="row tall" style="--sum:1.079" tabindex="0" role="group" aria-label="Two kinds of page">
+        <figure style="--r:0.712"><img src="work/divelife/02.jpg" width="1440" height="2022" alt="List of blog posts" loading="lazy"><figcaption><b>All posts</b>The list of stories.</figcaption></figure>
+        <figure style="--r:0.367"><img src="work/divelife/03.jpg" width="1440" height="3925" alt="A single blog article" loading="lazy"><figcaption><b>One article</b>The reading page.</figcaption></figure>
+      </div>
+    </section>
+  </article>
+</template>
+<template id="samesame">
+  <article>
+    <div class="top">
+      <video src="work/samesame/07.mp4" poster="work/samesame/07.jpg" width="1440" height="702" muted loop playsinline preload="none" aria-label="SAMESAME home page with portraits"></video>
+      <h1 tabindex="-1" style="--len:8"><span>SAMESAME</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">A gallery website about social diversity and cultural backgrounds. Combine enough faces into one image and you can see that we are all the same.</p></div>
+      <dl>
+        <div><dt>Role</dt><dd>Website and UI/UX design</dd></div>
+        <div><dt>Year</dt><dd>2020</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>Main goals</h2>
+      <p>Let the world know that we are the same. Be very easy to use and still stay in your memory. Put the combined faces of many people in the spotlight.</p>
+      <img src="work/samesame/02.jpg" width="1920" height="638" alt="Slide with the three main goals" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>User journey</h2>
+      <img src="work/samesame/03.jpg" width="1920" height="939" alt="User journey map" loading="lazy">
+    </section>
+    <section class="wide slim">
+      <h2>Wireframes</h2>
+      <img src="work/samesame/04.jpg" width="1920" height="2169" alt="Wireframes of the website" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>Type and colour</h2>
+      <img src="work/samesame/05.jpg" width="1920" height="939" alt="Typography and colour palette" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>The website</h2>
+      <video src="work/samesame/09.mp4" poster="work/samesame/09.jpg" width="1440" height="810" muted loop playsinline preload="none" aria-label="Moving through the finished website"></video>
+    </section>
+    <section class="wide slim">
+      <img src="work/samesame/10.jpg" width="1920" height="2156" alt="A page of the finished website" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>On every screen</h2>
+      <img src="work/samesame/08.jpg" width="1920" height="708" alt="The website on several screen sizes" loading="lazy">
+    </section>
+  </article>
+</template>
+<template id="svedia-website">
+  <article>
+    <div class="top">
+      <img src="work/svedia/05.jpg" width="1644" height="812" alt="Paper sketches of the website">
+      <h1 tabindex="-1" style="--len:7"><span>Svedia</span> <span>Website</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">A website for a company that creates synthetic data, so that machines can learn to see.</p>
+        <a class="go" href="https://www.figma.com/proto/yGNivMgb3c9YBv0S7JK2h3/Svedia-website_High?node-id=884%253A801&amp;viewport=449%252C434%252C0.125&amp;scaling=min-zoom" target="_blank" rel="noopener">Try the Figma prototype ↗</a></div>
+      <dl>
+        <div><dt>Role</dt><dd>Website, UI/UX and research design</dd></div>
+        <div><dt>Year</dt><dd>2020</dd></div>
+        <div><dt>Time</dt><dd>4 weeks</dd></div>
+        <div><dt>Tools</dt><dd>Figma, Zeplin, Miro</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>The challenge</h2>
+      <p>The biggest problem in machine learning is the lack of good data. Noisy, dirty and incomplete data all hold a model back. Svedia offers synthetic data and complete computer vision solutions, and the website had to make that clear.</p>
+    </section>
+    <section class="wide">
+      <h2>What we learned</h2>
+      <p>We interviewed five companies about their needs and pain points. Collecting data is slow and expensive, and everyone wanted to follow the progress of their order. 85% of the companies needed a demo before they could decide.</p>
+      <div class="row" style="--sum:1.032">
+        <figure style="--r:1.032"><img src="work/svedia/03.jpg" width="828" height="802" alt="Sticky notes and charts from the research" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>Prototype</h2>
+      <p>That led to user accounts, a demo that is easy to find on the home page, and a layout for comparing data.</p>
+      <img src="work/svedia/06.jpg" width="1050" height="630" alt="The prototype shown on a laptop" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>Testing</h2>
+      <img src="work/svedia/07.jpg" width="1370" height="850" alt="Heatmaps from user testing" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>What changed</h2>
+      <p>90% of users understood the layout. The tests also showed that people were lost when they first arrived, so a short product description belongs at the top.</p>
+      <div class="row tall" style="--sum:2.089" tabindex="0" role="group" aria-label="What changed">
+        <figure style="--r:1.355"><img src="work/svedia/08.jpg" width="1011" height="746" alt="Screens before and after the changes" loading="lazy"><figcaption><b>Before and after</b>Clearer colours for colour-blind users, and better contrast.</figcaption></figure>
+        <figure style="--r:0.734"><img src="work/svedia/09.jpg" width="701" height="955" alt="The final home page" loading="lazy"><figcaption><b>Final design</b>Fast navigation, and progress you can track.</figcaption></figure>
+      </div>
+    </section>
+  </article>
+</template>
+<template id="urban-drone-flightpath">
+  <article>
+    <div class="top">
+      <img src="work/drone/01.jpg" width="1920" height="1080" alt="Air taxi flying between city towers">
+      <h1 tabindex="-1" style="--len:11"><span>Urban Drone</span> <span>Flightpath</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">A demo film for Cvedia: an air taxi flies over a busy city while its sensors are simulated.</p>
+        <a class="go" href="https://www.youtube.com/watch?v=YZV0xvAqsZU" target="_blank" rel="noopener">Watch the film on YouTube ↗</a></div>
+      <dl>
+        <div><dt>Role</dt><dd>Unity simulation and demo film</dd></div>
+        <div><dt>Year</dt><dd>2019</dd></div>
+        <div><dt>Tools</dt><dd>Unity, Cinemachine, EnviroSky</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>A dense, living city</h2>
+      <p>The demo had to show that the system can work in a crowded environment with many detailed assets.</p>
+      <img src="work/drone/02.jpg" width="1920" height="1080" alt="Looking straight down on the simulated city from the air taxi" loading="lazy">
+    </section>
+    <section class="wide">
+      <div class="row" style="--sum:3.556">
+        <figure style="--r:1.778"><img src="work/drone/03.jpg" width="1920" height="1080" alt="Still from the city flight" loading="lazy"></figure>
+        <figure style="--r:1.778"><img src="work/drone/04.jpg" width="1920" height="1080" alt="Another still from the city flight" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>Low visibility</h2>
+      <p>A cloud system lets the sensors be tested when it is hard to see.</p>
+      <img src="work/drone/06.jpg" width="1920" height="1080" alt="Air taxi between dark towers in fog" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>Real enough to test</h2>
+      <p>The work was a balance: show the assets clearly, and keep the lighting, textures and reflections realistic.</p>
+      <div class="row" style="--sum:3.556">
+        <figure style="--r:1.778"><img src="work/drone/05.jpg" width="1920" height="1080" alt="Air taxi high above the city under clouds" loading="lazy"></figure>
+        <figure style="--r:1.778"><img src="work/drone/07.jpg" width="1920" height="1080" alt="Still showing buildings and textures" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide slim">
+      <h2>Fly it yourself</h2>
+      <p>The air taxi can also be flown with a game controller, such as one from a PS4.</p>
+      <img src="work/drone/08.jpg" width="1280" height="853" alt="PS4 game controller" loading="lazy">
+    </section>
+  </article>
+</template>
+<template id="marvel-vs-capcom-infinite">
+  <article>
+    <div class="top">
+      <img src="work/marvel/05.jpg" width="1920" height="1080" alt="Desert stage">
+      <h1 tabindex="-1" style="--len:16"><span>Marvel vs.</span> <span>Capcom: Infinite</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">Texture and concept art for the fighting game.</p></div>
+      <dl>
+        <div><dt>Role</dt><dd>Texture and concept art</dd></div>
+        <div><dt>Year</dt><dd>2016</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>In the game</h2>
+      <video src="work/marvel/clip.mp4" poster="work/marvel/clip.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="Thirty seconds of gameplay"></video>
+    </section>
+    <section class="wide">
+      <h2>Characters I worked on</h2>
+      <p>Ultron, Ultron Sigma, Ultron Omega and M.O.D.O.K.</p>
+    </section>
+    <section class="wide">
+      <h2>Ultron</h2>
+      <img src="work/marvel/03.jpg" width="1920" height="1440" alt="Ultron in blue armour with glowing orange lines, front and back" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>Ultron Sigma</h2>
+      <p>Ultron merged with Sigma from Mega Man X.</p>
+      <img src="work/marvel/07.jpg" width="1277" height="678" alt="Ultron Sigma with a high-collared purple cape and a second pair of eyes on the chest" loading="lazy">
+    </section>
+    <section class="wide">
+      <img src="work/marvel/08.jpg" width="1920" height="1440" alt="Details of the gold armour and spiked bracelets of Ultron Sigma" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>Ultron Omega and M.O.D.O.K.</h2>
+      <div class="row tall" style="--sum:2.083" tabindex="0" role="group" aria-label="Ultron Omega and M.O.D.O.K.">
+        <figure style="--r:1.333"><img src="work/marvel/04.jpg" width="1920" height="1440" alt="Close views of Ultron Omega, a giant Sigma head with Ultron on top" loading="lazy"><figcaption><b>Ultron Omega</b>The final form.</figcaption></figure>
+        <figure style="--r:0.750"><img src="work/marvel/06.jpg" width="1920" height="2560" alt="M.O.D.O.K., close up and in the laboratory" loading="lazy"><figcaption><b>M.O.D.O.K.</b></figcaption></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>Stages</h2>
+      <img src="work/marvel/02.jpg" width="1920" height="1440" alt="Beach stage" loading="lazy">
+    </section>
+  </article>
+</template>
+<template id="street-fighter-v-costume">
+  <article>
+    <div class="top">
+      <img src="work/sfv/01.jpg" width="1920" height="1080" alt="M. Bison in a Halloween costume">
+      <h1 tabindex="-1" style="--len:17"><span>Street Fighter V:</span> <span>Costume</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">Textures for two costumes: M. Bison for Halloween, and Rashid in sportswear.</p></div>
+      <dl>
+        <div><dt>Role</dt><dd>Texture art</dd></div>
+        <div><dt>Year</dt><dd>2016</dd></div>
+        <div><dt>Studio</dt><dd>Streamline Studios</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>M. Bison, Halloween</h2>
+      <p>I worked on the details of the textures, closely with Bruno Peschiera. The biggest challenge was to bring back the physical detail of each material.</p>
+      <img src="work/sfv/01.jpg" width="1920" height="1080" alt="M. Bison Halloween costume with production credits" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>Rashid, sports costume</h2>
+      <img src="work/sfv/02.jpg" width="1920" height="1090" alt="Rashid sports costume in white, with production credits" loading="lazy">
+    </section>
+    <section class="wide">
+      <img src="work/sfv/03.jpg" width="1920" height="1090" alt="Rashid sports costume in blue" loading="lazy">
+    </section>
+    <section class="wide">
+      <p>The other textures and concepts I made for the game are under NDA and cannot be shown here.</p>
+    </section>
+  </article>
+</template>
+<template id="temple-run-2">
+  <article>
+    <div class="top">
+      <img src="work/temple/hero.jpg" width="1920" height="885" alt="Concept painting of an Egyptian interior">
+      <h1 tabindex="-1" style="--len:6"><span>Temple</span> <span>Run 2</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">The Egypt world of Temple Run 2, from the first sketch to the finished game.</p></div>
+      <dl>
+        <div><dt>Role</dt><dd>Concept, level, UI and 3D art</dd></div>
+        <div><dt>Year</dt><dd>2015</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>The Egypt scene</h2>
+      <img src="work/temple/02.jpg" width="1920" height="1213" alt="Concept painting with three glowing portals below giant statues" loading="lazy">
+    </section>
+    <section class="wide">
+      <div class="row tall" style="--sum:1.383" tabindex="0" role="group" aria-label="Images">
+        <figure style="--r:0.633"><img src="work/temple/03.jpg" width="1445" height="2284" alt="Concept painting of the Egypt scene" loading="lazy"></figure>
+        <figure style="--r:0.750"><img src="work/temple/04.jpg" width="1536" height="2048" alt="Concept painting of a gate" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <div class="row" style="--sum:3.330">
+        <figure style="--r:1.665"><img src="work/temple/05.jpg" width="1520" height="913" alt="Sketch for the scene" loading="lazy"></figure>
+        <figure style="--r:1.665"><img src="work/temple/06.jpg" width="1520" height="913" alt="Second sketch for the scene" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>Concept into game</h2>
+      <p>The same places, running on a phone.</p>
+      <div class="row tall" style="--sum:1.125" tabindex="0" role="group" aria-label="Concept into game">
+        <figure style="--r:0.562"><img src="work/temple/07.jpg" width="720" height="1280" alt="Game screen" loading="lazy"></figure>
+        <figure style="--r:0.562"><img src="work/temple/08.jpg" width="720" height="1280" alt="Second game screen" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>Level map</h2>
+      <p>Quick sketches for the route.</p>
+      <div class="row tall" style="--sum:1.123" tabindex="0" role="group" aria-label="Level map">
+        <figure style="--r:0.562"><img src="work/temple/09.jpg" width="1634" height="2910" alt="Sketch of the level map" loading="lazy"></figure>
+        <figure style="--r:0.562"><img src="work/temple/10.jpg" width="1634" height="2910" alt="Second sketch of the level map" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>Design sheets</h2>
+      <p>Shapes, materials and references for the parts of the level.</p>
+      <div class="row" style="--sum:3.956">
+        <figure style="--r:1.948"><img src="work/temple/11.jpg" width="1882" height="966" alt="Design sheet" loading="lazy"></figure>
+        <figure style="--r:2.008"><img src="work/temple/13.jpg" width="1807" height="900" alt="Design sheet" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <div class="row" style="--sum:4.323">
+        <figure style="--r:1.318"><img src="work/temple/12.jpg" width="999" height="758" alt="Design sheet" loading="lazy"></figure>
+        <figure style="--r:1.495"><img src="work/temple/15.jpg" width="1359" height="909" alt="Design sheet" loading="lazy"></figure>
+        <figure style="--r:1.510"><img src="work/temple/20.jpg" width="1505" height="997" alt="Design sheet" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <div class="row" style="--sum:5.017">
+        <figure style="--r:1.665"><img src="work/temple/14.jpg" width="1520" height="913" alt="Design sheet" loading="lazy"></figure>
+        <figure style="--r:1.687"><img src="work/temple/16.jpg" width="1549" height="918" alt="Design sheet" loading="lazy"></figure>
+        <figure style="--r:1.665"><img src="work/temple/17.jpg" width="1520" height="913" alt="Design sheet" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <div class="row" style="--sum:5.125">
+        <figure style="--r:1.665"><img src="work/temple/18.jpg" width="1520" height="913" alt="Design sheet" loading="lazy"></figure>
+        <figure style="--r:1.665"><img src="work/temple/19.jpg" width="1520" height="913" alt="Design sheet" loading="lazy"></figure>
+        <figure style="--r:1.795"><img src="work/temple/21.jpg" width="1664" height="927" alt="Design sheet" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <img src="work/temple/22.jpg" width="1920" height="1212" alt="Design sheet" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>From line to colour</h2>
+      <img src="work/temple/23.jpg" width="1920" height="1359" alt="Egyptian interior drawn in line and then in colour" loading="lazy">
+    </section>
+    <section class="wide">
+      <h2>Anniversary</h2>
+      <img src="work/temple/24.jpg" width="1920" height="461" alt="Anniversary banner" loading="lazy">
+    </section>
+  </article>
+</template>
+<template id="highnoon">
+  <article>
+    <div class="top">
+      <img src="work/highnoon/hero.jpg" width="1920" height="880" alt="Highnoon website with the title over a western town">
+      <h1 tabindex="-1" style="--len:8"><span>Highnoon</span> <span>1/2</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">A duel in the Wild West. One of the first mobile games, back in 2010, and one of the most popular in the world.</p></div>
+      <dl>
+        <div><dt>Role</dt><dd>UI/UX and graphic design</dd></div>
+        <div><dt>Year</dt><dd>2010</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>Draw</h2>
+      <div class="row tall" style="--sum:1.896" tabindex="0" role="group" aria-label="Draw">
+        <figure style="--r:0.562"><video src="work/highnoon/clip.mp4" poster="work/highnoon/clip.jpg" width="576" height="1024" controls playsinline preload="none" aria-label="Thirty seconds of gameplay"></video><figcaption><b>In the game</b>Thirty seconds of play.</figcaption></figure>
+        <figure style="--r:0.667"><img src="work/highnoon/05.jpg" width="640" height="960" alt="App Store screenshot" loading="lazy"></figure>
+        <figure style="--r:0.667"><img src="work/highnoon/06.jpg" width="640" height="960" alt="Second App Store screenshot" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>Interface</h2>
+      <img src="work/highnoon/03.jpg" width="1920" height="586" alt="Screens of the game interface" loading="lazy">
+    </section>
+    <section class="wide">
+      <div class="row" style="--sum:3.942">
+        <figure style="--r:1.930"><img src="work/highnoon/04.jpg" width="1920" height="995" alt="Loading screens" loading="lazy"><figcaption><b>Loading</b></figcaption></figure>
+        <figure style="--r:2.012"><img src="work/highnoon/08.jpg" width="1322" height="657" alt="Level-up screens" loading="lazy"><figcaption><b>Level up</b></figcaption></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>Website</h2>
+      <img src="work/highnoon/07.jpg" width="1920" height="1096" alt="The Highnoon website" loading="lazy">
+    </section>
+  </article>
+</template>
+<template id="playable-ads">
+  <article>
+    <div class="top">
+      <video src="work/playables/hero.mp4" poster="work/playables/hero.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Gameplay from two playable ads: a Halloween spiral shooter and a winter dinner merge game"></video>
+      <h1 tabindex="-1" style="--len:8"><span>Playable</span> <span>Ads</span></h1>
+    </div>
+    <div class="facts">
+      <div><p class="big">Small HTML5 games for Jelly Busters and Travel Town. You can play four of them right here.</p></div>
+      <dl>
+        <div><dt>Role</dt><dd>Technical artist and game developer</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Company</dt><dd>Moon Active</dd></div>
+        <div><dt>Tools</dt><dd>TypeScript, three.js, PixiJS, Phaser</dd></div>
+      </dl>
+    </div>
+    <section class="wide">
+      <h2>Pick one and play</h2>
+      <p>Each game loads when you press Play. They work with a mouse or a finger, and some have sound.</p>
+      <div class="games">
+        <figure><button type="button" data-play="rainbow-eye" data-app="Jelly Busters" aria-label="Play Choose your level, a Jelly Busters game"><img src="work/playables/rainbow-eye.jpg" width="430" height="860" alt="" loading="lazy"><span>Play</span></button><figcaption><small>Jelly Busters</small><b>Choose your level</b>Pick a picture and play the level behind it.</figcaption></figure>
+        <figure><button type="button" data-play="halloween-snake" data-app="Jelly Busters" aria-label="Play Halloween spiral, a Jelly Busters game"><img src="work/playables/halloween-snake.jpg" width="390" height="780" alt="" loading="lazy"><span>Play</span></button><figcaption><small>Jelly Busters</small><b>Halloween spiral</b>Send jellies of the right colour before the creature reaches the end of the spiral.</figcaption></figure>
+        <figure><button type="button" data-play="winter-dinner" data-app="Travel Town" aria-label="Play Winter dinner, a Travel Town game"><img src="work/playables/winter-dinner.jpg" width="860" height="1720" alt="" loading="lazy"><span>Play</span></button><figcaption><small>Travel Town</small><b>Winter dinner</b>Slide the dishes, merge two of a kind and serve the order.</figcaption></figure>
+        <figure><button type="button" data-play="amazing-cake" data-app="Travel Town" aria-label="Play Amazing cake, a Travel Town game"><img src="work/playables/amazing-cake.jpg" width="764" height="1528" alt="" loading="lazy"><span>Play</span></button><figcaption><small>Travel Town</small><b>Amazing cake</b>The same sliding and merging, in a cake shop.</figcaption></figure>
+      </div>
+    </section>
+    <section class="wide">
+      <h2>Seven months in numbers</h2>
+      <ul class="nums">
+        <li><b>30+</b>playable games and variations, shipped or contributed to</li>
+        <li><b>450+</b>rounds of planning and building with AI agents</li>
+        <li><b>180</b>controls in one tuning panel, so designers can restyle a game without code</li>
+        <li><b>&lt;5 MB</b>for each game, with art, sound and code inside</li>
+      </ul>
+    </section>
+    <section class="wide xray">
+      <div>
+        <h2>Where does the table end?</h2>
+        <p>Food kept escaping over the edge of the table. So I drew the edges that the game really uses. There were three sets of them, and they only matched on an upright phone. Once I could see them, I could line them up.</p>
+        <ul>
+          <li><i class="w"></i><b>Walls</b>Food bumps into these, so they have to follow the table.</li>
+          <li><i class="m"></i><b>Aim limits</b>How far to the side you can aim. They change with the size of each dish.</li>
+          <li><i class="f"></i><b>Fail line</b>Food that slides back here ends the game.</li>
+          <li><i class="s"></i><b>Food shapes</b>The game sees simple outlines, not pictures.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="wipe"><video src="work/playables/edges.mp4" poster="work/playables/edges.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><canvas aria-hidden="true"></canvas><input type="range" min="0" max="100" step="0.5" value="70" aria-label="Show the hidden edges"></div>
+        <figcaption>The real game with my debug drawing switched on. Drag the line.</figcaption>
+      </figure>
+    </section>
+    <section class="wide taps">
+      <h2>Tap this box</h2>
+      <p>When a player taps, the game has to answer at once. I made this spark four times before it felt right. Try them all.</p>
+      <button type="button" class="pad" aria-label="Show the tap spark"><canvas></canvas><span>Tap anywhere</span></button>
+      <div class="pick"><div role="group" aria-label="Version"><button type="button" data-v="0" aria-pressed="false"><b>1</b>420 ms</button><button type="button" data-v="1" aria-pressed="false"><b>2</b>480 ms</button><button type="button" data-v="2" aria-pressed="false"><b>3</b>260 ms</button><button type="button" data-v="3" aria-pressed="true"><b>4</b>180 ms</button></div><button type="button" data-slow aria-pressed="false">Slow motion</button></div>
+      <p class="say" role="status"></p>
+    </section>
+    <section class="wide swipes">
+      <h2>The card that ran away</h2>
+      <p>A hand shows the player how to swipe, but something felt wrong. I measured it: the card moved twice as far as the finger that pulled it. Now both follow one curve. The card stays under the finger, then glides on by itself.</p>
+      <canvas role="img" aria-label="Two swipes side by side. Before, the card slides away from the finger. After, it stays under the finger until the finger lifts, then glides on."></canvas>
+      <p class="say">Shown three times slower than in the game.</p>
+    </section>
+    <section class="wide">
+      <h2>Eight small fixes</h2>
+      <p>These are real problems from the games I worked on, redrawn for this page. Before is on the left, after is on the right.</p>
+      <div class="fixes">
+        <figure><canvas data-fix="cup" role="img" aria-label="Before and after: The cup that turned left"></canvas><figcaption><b>The cup that turned left</b>One wrong friction value pushed the cup instead of slowing it down, so it drifted off to the side.</figcaption></figure>
+        <figure><canvas data-fix="jump" role="img" aria-label="Before and after: The jump that went too high"></canvas><figcaption><b>The jump that went too high</b>The jelly had a jump in its own animation, and my code made it jump as well. The two added up.</figcaption></figure>
+        <figure><canvas data-fix="hand" role="img" aria-label="Before and after: The hand that would not leave"></canvas><figcaption><b>The hand that would not leave</b>The game had loaded the tutorial hand twice. One hand went away, and the other stayed on the next page.</figcaption></figure>
+        <figure><canvas data-fix="blink" role="img" aria-label="Before and after: The card that blinked"></canvas><figcaption><b>The card that blinked</b>A card at the end of the row moves to the other side. You could still see it jump, so now it fades out first.</figcaption></figure>
+        <figure><canvas data-fix="shot" role="img" aria-label="Before and after: The shot that lost its way"></canvas><figcaption><b>The shot that lost its way</b>The game kept its target in a place that the next check wrote over. The shot flew to the wrong block.</figcaption></figure>
+        <figure><canvas data-fix="belt" role="img" aria-label="Before and after: The jelly that waited forever"></canvas><figcaption><b>The jelly that waited forever</b>The fifth jelly counted itself as a passenger, so the belt always looked full and it never got on.</figcaption></figure>
+        <figure><canvas data-fix="clock" role="img" aria-label="Before and after: The timer that shivered"></canvas><figcaption><b>The timer that shivered</b>A 1 is narrower than the other digits, so the timer moved with the seconds. Now each digit has its own space.</figcaption></figure>
+        <figure><canvas data-fix="gap" role="img" aria-label="Before and after: The gap that closed too late"></canvas><figcaption><b>The gap that closed too late</b>The snake waited until the shooting was over. Now it closes the gap while you are still shooting.</figcaption></figure>
+      </div>
+    </section>
+    <section class="wide weight">
+      <h2>A whole game in 3.9 MB</h2>
+      <p>A playable ad has to load at once on any phone, and five megabytes is the limit. This is what is packed inside the Halloween game.</p>
+      <div class="bar5" aria-hidden="true"><i class="a" style="flex-grow:2.02" title="Pictures: 2.02 MB"></i><i class="b" style="flex-grow:1.15" title="3D models and motion: 1.15 MB"></i><i class="c" style="flex-grow:0.57" title="Code, levels and text: 0.57 MB"></i><i class="d" style="flex-grow:0.14" title="Sound: 0.14 MB"></i><i class="free" style="flex-grow:1.12" title="Not used: 1.13 MB"></i></div>
+      <ul><li><i class="a"></i>Pictures<b>2.02 MB</b></li><li><i class="b"></i>3D models and motion<b>1.15 MB</b></li><li><i class="c"></i>Code, levels and text<b>0.57 MB</b></li><li><i class="d"></i>Sound<b>0.14 MB</b></li><li><i class="free"></i>Not used<b>1.13 MB</b></li></ul>
+    </section>
+    <section class="code">
+      <h2>Behind the games</h2>
+      <ol class="tales">
+        <li><b>The ghosts were innocent</b><p>The Halloween game ran slowly in a phone test, and the floating ghosts looked guilty. A recording showed the real cause: the game measured the whole path of the snake again on every frame.</p></li>
+        <li><b>A video that turns into a logo</b><p>An AI video gave me a 3D title that flips into view, but its letters did not match the real logo. So I bend one into the other over five frames, until they are the same shape.</p></li>
+        <li><b>Cards that draw themselves</b><p>The pictures on the level cards are drawn from the level data. A new level gets its card without any new art.</p></li>
+        <li><b>A dragon that checks itself</b><p>I built a Blender script that exports the animated dragon head and compares it with the original, frame by frame. It caught four silent errors.</p></li>
+        <li><b>AI builds, I decide</b><p>I work with AI coding agents every day. I set the goal, the look and the rules, review the code, and test the game myself before it goes out.</p></li>
+      </ol>
+    </section>
+  </article>
+</template>
+<!-- /pages -->
+<footer><span>© 2026 Sunyuxin Hebe</span><a href="#top">Back to top</a></footer>
+
+<script src="duck.js"></script>
+<script src="lab.js"></script>
+<script src="fixes.js"></script>
+<script src="site.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
