@@ -149,13 +149,21 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .games img{width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;transition:transform .5s,filter .3s}
 .games button:hover img{transform:scale(1.03);filter:brightness(.7)}
 .games button{container-type:inline-size}
-.games span{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.42em;padding:.85em 1.25em;border:.3em solid #000;background:#fff;color:#000;font:600 clamp(15px,6.6cqw,21px)/1 var(--display);white-space:nowrap;background-clip:padding-box;transition:transform .25s,background-color .25s,border-color .25s}
-.games svg{width:1.05em;height:.75em;fill:none;stroke:currentColor;stroke-width:3;transition:transform .25s}
-.games button:focus-visible span{transform:translate(-50%,-50%) scale(1.12)}
-.games button:focus-visible svg{transform:translateX(.25em)}
-/* With a mouse the button rests see-through and turns solid under the pointer. The words stay solid. */
-@media(hover:hover){.games button:not(:hover,:focus-visible) span{background-color:rgb(255 255 255/.55);border-color:rgb(0 0 0/.4);backdrop-filter:blur(7px)}.games button:hover span{transform:translate(-50%,-50%) scale(1.12)}.games button:hover svg{transform:translateX(.25em)}}
-.games button:active span{transform:translate(-50%,-50%) scale(1.04)}
+/* The Play box is drawn by ::before. --cx and --cy are how far it is shut from the sides and from top and bottom. */
+@property --cx{syntax:"<percentage>";inherits:true;initial-value:0%}
+@property --cy{syntax:"<percentage>";inherits:true;initial-value:0%}
+.games span{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.42em;padding:1.15em 1.55em;clip-path:inset(var(--cy) var(--cx));color:#000;font:600 clamp(15px,6.6cqw,21px)/1 var(--display);white-space:nowrap}
+.games span::before{content:"";position:absolute;z-index:-1;inset:var(--cy) var(--cx);border:.3em solid #000;background:#fff}
+.games svg{width:1.05em;height:.75em;fill:none;stroke:currentColor;stroke-width:3}
+/* With a mouse the box is shut until the pointer is on the card: a line draws out from the middle, then opens up and down. Leaving plays it backwards. */
+@media(hover:hover){
+.games span{font-size:clamp(16px,7.2cqw,23px);--cx:50%;--cy:46%;transition:--cy .22s cubic-bezier(.6,0,.8,.4),--cx .2s .2s cubic-bezier(.6,0,.8,.4)}
+.games svg{transform:translateX(-.7em);opacity:0;transition:transform .2s,opacity .15s}
+.games button:is(:hover,:focus-visible) span{--cx:0%;--cy:0%;transition:--cx .26s cubic-bezier(.2,.8,.2,1),--cy .38s .2s cubic-bezier(.2,.9,.2,1)}
+.games button:is(:hover,:focus-visible) svg{transform:none;opacity:1;transition:transform .35s .36s cubic-bezier(.2,.9,.2,1),opacity .2s .36s}
+}
+@media(prefers-reduced-motion:reduce){.games button span,.games button svg{transition:none!important}}
+.games button:active span{transform:translate(-50%,-50%) scale(.95)}
 .games figcaption{margin-top:14px;color:var(--dim)}
 .games small{display:block;font:14px/1.7 var(--mono)}
 .games b{display:block;color:var(--ink);font-weight:500;font-size:19px}
