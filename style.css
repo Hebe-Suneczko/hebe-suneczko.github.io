@@ -149,11 +149,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .games img{width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;transition:transform .5s,filter .3s}
 .games button:hover img{transform:scale(1.03);filter:brightness(.7)}
 .games button{container-type:inline-size}
-.games span{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.42em;padding:.85em 1.25em;border:.3em solid #000;background:#fff;color:#000;font:600 clamp(15px,6.6cqw,21px)/1 var(--display);white-space:nowrap;transition:transform .25s}
+.games span{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.42em;padding:.85em 1.25em;border:.3em solid #000;background:#fff;color:#000;font:600 clamp(15px,6.6cqw,21px)/1 var(--display);white-space:nowrap;background-clip:padding-box;transition:transform .25s,background-color .25s,border-color .25s}
 .games svg{width:1.05em;height:.75em;fill:none;stroke:currentColor;stroke-width:3;transition:transform .25s}
 .games button:focus-visible span{transform:translate(-50%,-50%) scale(1.12)}
 .games button:focus-visible svg{transform:translateX(.25em)}
-@media(hover:hover){.games button:hover span{transform:translate(-50%,-50%) scale(1.12)}.games button:hover svg{transform:translateX(.25em)}}
+/* With a mouse the button rests see-through and turns solid under the pointer. The words stay solid. */
+@media(hover:hover){.games button:not(:hover,:focus-visible) span{background-color:rgb(255 255 255/.55);border-color:rgb(0 0 0/.4);backdrop-filter:blur(7px)}.games button:hover span{transform:translate(-50%,-50%) scale(1.12)}.games button:hover svg{transform:translateX(.25em)}}
 .games button:active span{transform:translate(-50%,-50%) scale(1.04)}
 .games figcaption{margin-top:14px;color:var(--dim)}
 .games small{display:block;font:14px/1.7 var(--mono)}
