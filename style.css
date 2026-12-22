@@ -147,12 +147,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .games figure{margin:0}
 .games button{position:relative;display:block;width:100%;padding:0;overflow:hidden;border-radius:14px}
 .games img{width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;transition:transform .5s,filter .3s}
-.games button:hover img{transform:scale(1.03);filter:brightness(.5)}
+.games button:hover img{transform:scale(1.03);filter:brightness(.7)}
 .games button{container-type:inline-size}
-.games span{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);padding:.34em .5em .36em;border-radius:.42em;background:var(--ink);color:#070807;font:700 clamp(24px,11cqw,40px)/1 var(--display);letter-spacing:-.03em;text-transform:uppercase;box-shadow:0 .1em 0 #a9a69a,0 .28em .6em #0008;transition:font-size .35s cubic-bezier(.2,1.15,.4,1),transform .1s,box-shadow .1s}
-.games button:focus-visible span{font-size:27cqw}
-@media(hover:hover){.games button:hover span{font-size:27cqw}}
-.games button:active span{transform:translate(-50%,calc(-50% + .08em));box-shadow:0 .02em 0 #a9a69a,0 .1em .3em #0008}
+.games span{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.42em;padding:.85em 1.25em;border:.3em solid #000;background:#fff;color:#000;font:600 clamp(15px,6.6cqw,21px)/1 var(--display);white-space:nowrap;transition:transform .25s}
+.games svg{width:1.05em;height:.75em;fill:none;stroke:currentColor;stroke-width:3;transition:transform .25s}
+.games button:focus-visible span{transform:translate(-50%,-50%) scale(1.12)}
+.games button:focus-visible svg{transform:translateX(.25em)}
+@media(hover:hover){.games button:hover span{transform:translate(-50%,-50%) scale(1.12)}.games button:hover svg{transform:translateX(.25em)}}
+.games button:active span{transform:translate(-50%,-50%) scale(1.04)}
 .games figcaption{margin-top:14px;color:var(--dim)}
 .games small{display:block;font:14px/1.7 var(--mono)}
 .games b{display:block;color:var(--ink);font-weight:500;font-size:19px}
