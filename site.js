@@ -4,7 +4,7 @@ const KIND = { game: 'Games and 3D', ui: 'UI/UX and graphic', web: 'Web developm
 const PROJECTS = [
   { t: 'Playable Ads', y: 2026, k: 'game', r: 'Technical artist, game developer', i: 'playables', page: 'playable-ads', lock: true },
   { t: 'Tokyo Survival', y: 2024, k: 'game', r: 'Unreal Engine game programming', i: 'tokyo', page: 'tokyo-survival' },
-  { t: 'Gaxos Mobile Game', y: 2024, k: 'ui', r: 'UI/UX design', i: 'gaxos', page: 'gaxos' },
+  { t: 'Gaxos Mobile Game', y: 2024, k: 'ui', r: 'UI/UX and website design', i: 'gaxos', page: 'gaxos' },
   { t: 'Mobile Graphic Project', y: 2023, k: 'ui', r: 'Summer promotion design', i: 'bread', page: 'mobile-graphic-project' },
   { t: 'Concept for Trellis', y: 2022, k: 'game', r: 'Game concept', i: 'trellis', page: 'concept-for-trellis' },
   { t: 'Miami English', y: 2022, k: 'game', r: 'Level design, Unity technical art', i: 'miami', page: 'miami-english' },

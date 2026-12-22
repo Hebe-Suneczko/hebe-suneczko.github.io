@@ -110,6 +110,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 #case h1 span+span{margin-left:.9em}
 .facts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px 6vw;padding:72px var(--pad) 120px;align-items:start}
 .big{font-size:clamp(24px,2.9vw,42px);line-height:1.2;letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
+.big+p{margin:24px 0 0;max-width:46ch;color:var(--dim)}
 #case dl{display:block;grid-column:auto;border:0;padding:0}
 #case dl div{display:grid;grid-template-columns:7em minmax(0,1fr);padding:12px 0;border-top:1px solid var(--line)}
 #case dt{font:14px/1.7 var(--mono);color:var(--dim);margin:0}
