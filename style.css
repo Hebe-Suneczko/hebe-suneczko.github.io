@@ -279,3 +279,29 @@ pre u{text-decoration:none;color:var(--web)}
 
 @media (max-width:720px),(max-height:560px){.more{display:none}#story{line-height:1.3}}
 @media (max-height:500px) and (orientation:landscape){#play[open]{flex-direction:row}#play .stage{height:100%}#play .bar{width:auto;align-self:flex-start;padding:4px 14px}#play .bar b{display:none}#play .end{flex-direction:column;gap:0;padding:0 14px}}
+/* The hangar on the Gaxos page */
+.hangar{padding-bottom:104px}.hangar .wide{padding-bottom:0}
+.sky{position:relative;height:min(88vh,1000px);height:min(88svh,1000px);min-height:440px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#141a26,var(--bg) 70%);cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.sky.near{cursor:zoom-in}
+.sky:focus-visible{outline-offset:-4px}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.sky img{position:absolute;left:0;top:0;max-width:none;will-change:transform;pointer-events:none}
+.sky .hint{position:absolute;inset:auto 0 24px;text-align:center;font:15px var(--mono);color:var(--ink);pointer-events:none;text-shadow:0 0 8px #000}
+.sky .hint[hidden],.sky.near .hint{display:none}.sky i{font-style:normal}.sky i+i{display:none}
+.dock{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;padding:20px var(--pad) 0}
+.dock div{display:flex;gap:10px}
+.dock{user-select:none;-webkit-user-select:none}
+.dock [data-ship]{width:clamp(84px,9vw,136px);aspect-ratio:1;padding:10px;border:1px solid var(--line);transition:border-color .2s}.dock [data-ship] img{opacity:.6;transition:opacity .2s}
+.dock [data-ship]:hover img,.dock [aria-pressed=true] img{opacity:1}
+.dock [data-ship][aria-pressed=true]{border-color:var(--ink)}
+.dock img{display:block;width:100%;height:100%}
+.dock .look{flex:none;min-height:48px;padding:0;font-size:19px;border-bottom:1px solid currentColor}
+.dock .look:hover{color:var(--game)}
+@media(hover:none){.sky i{display:none}.sky i+i{display:inline}}
+@media(max-width:720px){.hangar{padding-bottom:72px}.sky{height:68svh}.dock{flex-direction:column;align-items:flex-start}.dock div{width:100%;gap:6px}.dock [data-ship]{flex:1 1 0;width:auto;min-width:0;padding:4px}}
+@media(min-width:721px){
+.hangar{position:relative}.hangar .wide p{margin-bottom:28px}
+.dock{position:absolute;inset:auto 0 104px;height:min(88svh,1000px);min-height:440px;padding:28px var(--pad);align-items:flex-end;pointer-events:none}
+.dock>*{pointer-events:auto}.dock div{flex-direction:column;align-self:center}
+.dock [data-ship]{width:min(9vw,13svh,116px);background:#070807cc}.dock .look{padding:0 16px;border:1px solid var(--line);background:#070807cc}
+}
