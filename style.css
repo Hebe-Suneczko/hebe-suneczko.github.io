@@ -223,7 +223,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .code .tales li b{margin:0;text-wrap:balance}
 .code .tales li p{max-width:60ch;margin:0;font-size:19px}
 .go{display:inline-flex;align-items:center;min-height:48px;margin-top:28px;border-bottom:1px solid currentColor;font-size:19px}
-.go:hover{color:var(--game)}
+.go:hover{color:var(--game)}.wide .go{margin-right:32px}
+.wide h3{margin:0 0 28px;font-size:clamp(22px,2vw,30px);font-weight:500;line-height:1.2}
+.wide p.after{margin:18px 0 0;color:var(--dim)}
 .clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 var(--pad) 120px}
 .clips figure{margin:0}
 .clips video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
