@@ -149,10 +149,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .games img{width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;transition:transform .5s,filter .3s}
 .games button:hover img{transform:scale(1.03);filter:brightness(.5)}
 .games button{container-type:inline-size}
-.games button::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 70%,#070807e6)}
-.games span{position:absolute;z-index:1;inset:auto 0 22px;font:700 30px/1 var(--display);letter-spacing:-.03em;text-transform:uppercase;transition:font-size .45s cubic-bezier(.2,1.3,.4,1),bottom .45s cubic-bezier(.2,1,.4,1),letter-spacing .45s}
-.games button:focus-visible span{font-size:39cqw;bottom:calc(50% - .5em);letter-spacing:-.05em;color:var(--game)}
-@media(hover:hover){.games button:hover span{font-size:39cqw;bottom:calc(50% - .5em);letter-spacing:-.05em;color:var(--game)}}
+.games span{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);padding:.34em .5em .36em;border-radius:.42em;background:var(--ink);color:#070807;font:700 clamp(24px,11cqw,40px)/1 var(--display);letter-spacing:-.03em;text-transform:uppercase;box-shadow:0 .1em 0 #a9a69a,0 .28em .6em #0008;transition:font-size .35s cubic-bezier(.2,1.15,.4,1),transform .1s,box-shadow .1s}
+.games button:focus-visible span{font-size:27cqw}
+@media(hover:hover){.games button:hover span{font-size:27cqw}}
+.games button:active span{transform:translate(-50%,calc(-50% + .08em));box-shadow:0 .02em 0 #a9a69a,0 .1em .3em #0008}
 .games figcaption{margin-top:14px;color:var(--dim)}
 .games small{display:block;font:14px/1.7 var(--mono)}
 .games b{display:block;color:var(--ink);font-weight:500;font-size:19px}
