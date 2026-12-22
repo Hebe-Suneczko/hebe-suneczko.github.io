@@ -231,6 +231,8 @@ addEventListener('hashchange', route);
 // When a game wants to open the app store it sends a message, and the choice is shown under the game.
 const play = $('play'), stage = play.querySelector('.stage'), end = play.querySelector('.end');
 let game = '';
+// An upright-only game needs about 800 pixels of height, so on a lower screen it is drawn at that size and scaled down.
+new ResizeObserver(() => stage.style.setProperty('--k', Math.min(1, stage.clientHeight / 800 || 1))).observe(stage);
 async function start() {
   const id = game, wait = document.createElement('p');
   end.hidden = true; wait.textContent = 'Loading'; stage.replaceChildren(wait);
@@ -260,7 +262,7 @@ page.addEventListener('submit', async e => {
 page.addEventListener('click', e => {
   const b = e.target.closest('[data-play]');
   if (!b) return;
-  game = b.dataset.play;
+  game = b.dataset.play; stage.toggleAttribute('data-tall', 'tall' in b.dataset);
   $('play-name').textContent = b.parentNode.querySelector('b').textContent;
   $('play-store').textContent = 'Get ' + b.dataset.app + ' ↗';
   play.showModal(); start();

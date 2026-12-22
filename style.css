@@ -164,8 +164,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 #play .bar b{font-weight:500}
 #play button,#play a{min-height:48px;display:inline-flex;align-items:center}
 #play button:hover,#play a:hover{color:var(--game)}
-#play .stage{flex:1;min-height:0;width:100%;display:flex;justify-content:center}
-#play iframe{width:min(100%,56vh);height:100%;border:0;background:#000}
+#play .stage{flex:1;min-width:0;min-height:0;width:100%;display:flex;justify-content:center;container-type:size}
+/* A game fills the screen in either direction. data-tall marks one that only has an upright layout. */
+#play iframe{width:min(100cqw,200cqh);height:100%;border:0;background:#000}
+#play .stage[data-tall]{align-items:center}
+#play .stage[data-tall] iframe{flex:none;width:min(100cqw/var(--k,1),56cqh/var(--k,1));height:calc(100%/var(--k,1));transform:scale(var(--k,1))}
 #play .end{display:flex;gap:32px;justify-content:center;padding:6px var(--pad)}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 3vw;margin:44px 0 0;padding:0;list-style:none;color:var(--dim)}
 .nums li{padding-top:18px;border-top:1px solid var(--line);max-width:30ch}
@@ -263,3 +266,4 @@ pre u{text-decoration:none;color:var(--web)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
 @media (max-width:720px),(max-height:560px){.more{display:none}#story{line-height:1.3}}
+@media (max-height:500px) and (orientation:landscape){#play[open]{flex-direction:row}#play .stage{height:100%}#play .bar{width:auto;align-self:flex-start;padding:4px 14px}#play .bar b{display:none}#play .end{flex-direction:column;gap:0;padding:0 14px}}
