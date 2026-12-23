@@ -106,6 +106,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 #case .top{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden}
 #case .top :is(video,img){width:100%;height:100%;object-fit:cover}
 #case .top::after{content:"";position:absolute;inset:0;background:linear-gradient(#07080766,transparent 25%,transparent 45%,#070807e6)}
+/* Trellis: shade in the colour of the sea, darkest behind the title, then an even fade into the page */
+#case .cliff::after{background:linear-gradient(transparent 72%,#07080759 86%,#070807b3 94%,var(--bg)),radial-gradient(75% 62% at 26% 92%,#02191ccc,#02191c8c 45%,transparent),linear-gradient(#07080759,transparent 22%)}
+#case .cliff img{object-position:46% 50%}
 #case h1{position:absolute;z-index:1;left:var(--pad);bottom:36px;font-size:clamp(34px,min(10.6vw,132vw/var(--len,12)),190px);outline:0}
 #case h1 span+span{margin-left:.9em}
 .facts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px 6vw;padding:72px var(--pad) 120px;align-items:start}
