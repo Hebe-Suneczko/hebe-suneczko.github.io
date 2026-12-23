@@ -331,7 +331,8 @@ pre u{text-decoration:none;color:var(--web)}
 .scenes .row{max-width:none;margin-top:0;margin-bottom:56px}
 .full{margin:0 0 56px}
 .full img{max-height:92svh;object-fit:cover;object-position:50% var(--at)}
-.full figcaption{margin-top:12px;padding:0 var(--pad)}.full b{font-weight:500;font-size:19px}
+.whole img{max-height:none}
+.full figcaption{margin-top:12px;padding:0 var(--pad)}.full figcaption{color:var(--dim)}.full b{display:block;color:var(--ink);font-weight:500;font-size:19px}
 .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--pad) 20px;scroll-padding-inline:var(--pad);scrollbar-color:var(--dim) transparent}
 .strip figure{flex:none;width:clamp(260px,30vw,520px);margin:0;scroll-snap-align:start}
 .strip figcaption{margin-top:12px;color:var(--dim)}.strip b{font-weight:400}
