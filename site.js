@@ -227,6 +227,29 @@ function route() {
 }
 addEventListener('hashchange', route);
 
+// Concept pictures open large, one at a time. Arrow keys and the buttons move through all of them.
+const look = $('look'), views = () => [...page.querySelectorAll('[data-look]')];
+let view = 0;
+function enlarge(n) {
+  const all = views(), img = all[view = (n + all.length) % all.length].firstElementChild, big = look.querySelector('img');
+  big.src = img.srcset ? img.srcset.split(', ').pop().split(' ')[0] : img.src;
+  big.alt = img.alt;
+  look.querySelector('p').textContent = `${view + 1} / ${all.length}  ${img.alt}`;
+}
+page.addEventListener('click', e => {
+  const b = e.target.closest('[data-look]');
+  if (b) { enlarge(views().indexOf(b)); look.showModal(); }
+});
+look.addEventListener('click', e => {
+  if (e.target.dataset.step) enlarge(view + +e.target.dataset.step);
+  else if (e.target !== look.querySelector('p')) look.close();
+});
+look.addEventListener('keydown', e => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (step) { e.preventDefault(); enlarge(view + step); }
+});
+addEventListener('hashchange', () => look.close());
+
 // Playable ads run in a sandboxed frame, one at a time, and only after Play is pressed.
 // When a game wants to open the app store it sends a message, and the choice is shown under the game.
 const play = $('play'), stage = play.querySelector('.stage'), end = play.querySelector('.end');

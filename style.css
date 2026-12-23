@@ -321,3 +321,24 @@ pre u{text-decoration:none;color:var(--web)}
 @media(max-width:1000px){.shipped ul{grid-template-columns:minmax(0,1fr)}}
 @media(hover:none){.shipped .get{display:flex;gap:24px}
 .shipped li a{min-height:44px}}
+
+/* Single concept pictures on the Trellis page, and the viewer they open in */
+[data-look]{display:block;width:100%;padding:0;cursor:zoom-in}
+[data-look] img{width:100%;height:auto}
+.scenes{padding-bottom:72px}
+.scenes .wide{padding-bottom:0}.scenes .wide p{margin-bottom:0}
+.scenes h2{margin-bottom:36px}.scenes h2+p{margin-top:-16px;margin-bottom:36px!important}
+.scenes .row{max-width:none;margin-top:0;margin-bottom:56px}
+.full{margin:0 0 56px}
+.full img{max-height:92svh;object-fit:cover;object-position:50% var(--at)}
+.full figcaption{margin-top:12px;padding:0 var(--pad)}.full b{font-weight:500;font-size:19px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--pad) 20px;scroll-padding-inline:var(--pad);scrollbar-color:var(--dim) transparent}
+.strip figure{flex:none;width:clamp(260px,30vw,520px);margin:0;scroll-snap-align:start}
+.strip figcaption{margin-top:12px;color:var(--dim)}.strip b{font-weight:400}
+#look{inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#070807f7;color:var(--ink)}
+#look[open]{display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center}
+#look img{width:100%;height:100%;object-fit:contain;padding:24px var(--pad) 0}
+#look p{margin:14px var(--pad) 0;min-height:1.55em;text-align:center}
+#look div{display:flex;gap:32px;padding:4px var(--pad) 12px}
+#look button{min-height:48px;padding:0 8px}#look button:hover{color:var(--game)}
+@media(max-width:720px){.scenes .row,.full{margin-bottom:36px}.strip figure{width:76vw}.full img{max-height:none}}

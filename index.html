@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700&family=Space+Grotesk:wght@300&family=Inter+Tight:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -70,6 +70,11 @@
 
 <main id="case" hidden></main>
 
+<dialog id="look" aria-label="Picture">
+  <img alt="">
+  <p aria-live="polite"></p>
+  <div><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button><button type="button" data-close>Close</button></div>
+</dialog>
 <dialog id="play" aria-labelledby="play-name">
   <div class="bar"><b id="play-name"></b><button type="button" id="play-close">Close</button></div>
   <div class="stage"></div>
@@ -318,15 +323,61 @@
     <section class="wide">
       <h2>Finding ideas quickly</h2>
       <p>Fast AI generation, based on the concept, gave us inspiration for shapes and mood before we settled on a direction.</p>
-      <div class="row" style="--sum:3.363">
-        <figure style="--r:1.681"><img src="work/trellis/04.jpg" width="1920" height="1142" alt="Sheet of small grey concept images" loading="lazy"></figure>
-        <figure style="--r:1.681"><img src="work/trellis/05.jpg" width="1920" height="1142" alt="Sheet of small blue concept images" loading="lazy"></figure>
-      </div>
+    </section>
+    <section class="scenes">
+    <div class="wide"><h2>Ice</h2><p>The same small traveller appears in most scenes and shows how big each place is.</p></div>
+    <figure class="full" style="--at:100%"><button type="button" data-look aria-label="Open larger: Frozen lake"><img src="work/trellis/scenes/ice-02.webp" srcset="work/trellis/scenes/ice-02.webp 1052w, work/trellis/scenes/ice-02-large.webp 2104w" sizes="100vw" width="1052" height="605" alt="A small figure on a frozen lake in front of glowing teal ice towers" loading="lazy"></button><figcaption><b>Frozen lake</b></figcaption></figure>
+    <div class="wide"><div class="row" style="--sum:3.478">
+      <figure style="--r:1.739"><button type="button" data-look aria-label="Open larger: Ice cave"><img src="work/trellis/scenes/ice-01.webp" width="1052" height="605" alt="A small figure at the mouth of a blue ice cave" loading="lazy"></button><figcaption><b>Ice cave</b></figcaption></figure>
+      <figure style="--r:1.739"><button type="button" data-look aria-label="Open larger: Held in the ice"><img src="work/trellis/scenes/ice-06.webp" width="1052" height="605" alt="Creatures frozen inside two pillars in a white ice field" loading="lazy"></button><figcaption><b>Held in the ice</b></figcaption></figure>
+    </div></div>
+    <figure class="full" style="--at:45%"><button type="button" data-look aria-label="Open larger: Northern lights"><img src="work/trellis/scenes/ice-07.webp" srcset="work/trellis/scenes/ice-07.webp 1052w, work/trellis/scenes/ice-07-large.webp 2104w" sizes="100vw" width="1052" height="605" alt="Green northern lights over snow-covered shapes" loading="lazy"></button><figcaption><b>Northern lights</b></figcaption></figure>
+    <div class="wide"><div class="row" style="--sum:3.478">
+      <figure style="--r:1.739"><button type="button" data-look aria-label="Open larger: First encounter"><img src="work/trellis/scenes/ice-05.webp" width="1052" height="605" alt="A small figure facing a tall creature drawn in glowing teal lines" loading="lazy"></button><figcaption><b>First encounter</b></figcaption></figure>
+      <figure style="--r:1.739"><button type="button" data-look aria-label="Open larger: Under the surface"><img src="work/trellis/scenes/ice-09.webp" width="1052" height="605" alt="A glowing creature under dark ice with snowy mountains behind" loading="lazy"></button><figcaption><b>Under the surface</b></figcaption></figure>
+    </div></div>
+    <figure class="full" style="--at:70%"><button type="button" data-look aria-label="Open larger: Crystal"><img src="work/trellis/scenes/ice-08.webp" srcset="work/trellis/scenes/ice-08.webp 1052w, work/trellis/scenes/ice-08-large.webp 2104w" sizes="100vw" width="1052" height="605" alt="A violet crystal glowing in a dark cave" loading="lazy"></button><figcaption><b>Crystal</b></figcaption></figure>
+    <div class="wide"><div class="row" style="--sum:3.478">
+      <figure style="--r:1.739"><button type="button" data-look aria-label="Open larger: Shore"><img src="work/trellis/scenes/ice-03.webp" width="1052" height="605" alt="A small figure on a dim shore between leaning pillars" loading="lazy"></button><figcaption><b>Shore</b></figcaption></figure>
+      <figure style="--r:1.739"><button type="button" data-look aria-label="Open larger: Above the clouds"><img src="work/trellis/scenes/ice-04.webp" width="1052" height="605" alt="A small figure on a high platform among huge clouds" loading="lazy"></button><figcaption><b>Above the clouds</b></figcaption></figure>
+    </div></div>
+    </section>
+    <section class="scenes">
+    <div class="wide"><h2>Desert</h2></div>
+    <div class="wide"><div class="row" style="--sum:3.478">
+      <figure style="--r:1.739"><button type="button" data-look aria-label="Open larger: Gate"><img src="work/trellis/scenes/desert-1.webp" width="810" height="465" alt="A small figure before a tall gate of two curved blades" loading="lazy"></button><figcaption><b>Gate</b></figcaption></figure>
+      <figure style="--r:1.739"><button type="button" data-look aria-label="Open larger: Passage"><img src="work/trellis/scenes/desert-2.webp" width="810" height="465" alt="A shaft of light between huge stone blocks" loading="lazy"></button><figcaption><b>Passage</b></figcaption></figure>
+    </div></div>
+    <div class="wide"><div class="row" style="--sum:3.478">
+      <figure style="--r:1.739"><button type="button" data-look aria-label="Open larger: Blue core"><img src="work/trellis/scenes/desert-3.webp" width="810" height="465" alt="A small figure facing a giant shape with two blue spheres" loading="lazy"></button><figcaption><b>Blue core</b></figcaption></figure>
+      <figure style="--r:1.739"><button type="button" data-look aria-label="Open larger: Doorway"><img src="work/trellis/scenes/desert-4.webp" width="810" height="465" alt="A stone doorway standing in orange dunes" loading="lazy"></button><figcaption><b>Doorway</b></figcaption></figure>
+    </div></div>
+    <div class="wide"><div class="row" style="--sum:3.478">
+      <figure style="--r:1.739"><button type="button" data-look aria-label="Open larger: Temple"><img src="work/trellis/scenes/desert-5.webp" width="810" height="465" alt="A small figure near an overgrown temple in the sand" loading="lazy"></button><figcaption><b>Temple</b></figcaption></figure>
+      <figure style="--r:1.739"><button type="button" data-look aria-label="Open larger: Mist"><img src="work/trellis/scenes/desert-6.webp" width="810" height="465" alt="Broken shapes floating in pale mist" loading="lazy"></button><figcaption><b>Mist</b></figcaption></figure>
+    </div></div>
+    </section>
+    <section class="scenes">
+    <div class="wide"><h2>First sketches</h2></div>
+    <div class="strip" tabindex="0" role="group" aria-label="First sketches, scroll sideways">
+      <figure><button type="button" data-look aria-label="Open larger: A floating ruin over an empty plain"><img src="work/trellis/scenes/sketch-1.webp" width="1052" height="605" alt="A floating ruin over an empty plain" loading="lazy"></button></figure>
+      <figure><button type="button" data-look aria-label="Open larger: Smoke and a falling meteor over a ruined city"><img src="work/trellis/scenes/sketch-2.webp" width="1052" height="605" alt="Smoke and a falling meteor over a ruined city" loading="lazy"></button></figure>
+      <figure><button type="button" data-look aria-label="Open larger: Two giant seated statues"><img src="work/trellis/scenes/sketch-3.webp" width="1052" height="605" alt="Two giant seated statues" loading="lazy"></button></figure>
+      <figure><button type="button" data-look aria-label="Open larger: World map, top view"><img src="work/trellis/scenes/sketch-4.webp" width="1052" height="605" alt="World map seen from above, with a green eye-shaped centre" loading="lazy"></button><figcaption><b>World map, top view</b></figcaption></figure>
+      <figure><button type="button" data-look aria-label="Open larger: A giant figure above the clouds"><img src="work/trellis/scenes/sketch-5.webp" width="1052" height="605" alt="A giant figure above the clouds" loading="lazy"></button></figure>
+      <figure><button type="button" data-look aria-label="Open larger: World map, top view"><img src="work/trellis/scenes/sketch-6.webp" width="1052" height="605" alt="World map seen from above, with a round green land" loading="lazy"></button><figcaption><b>World map, top view</b></figcaption></figure>
+      <figure><button type="button" data-look aria-label="Open larger: A spiked plant inside a dome"><img src="work/trellis/scenes/sketch-7.webp" width="1052" height="605" alt="A spiked plant inside a dome" loading="lazy"></button></figure>
+      <figure><button type="button" data-look aria-label="Open larger: A bent tree on a hillside"><img src="work/trellis/scenes/sketch-8.webp" width="1052" height="605" alt="A bent tree on a hillside" loading="lazy"></button></figure>
+      <figure><button type="button" data-look aria-label="Open larger: Hanging and standing spires joined by ropes"><img src="work/trellis/scenes/sketch-9.webp" width="1052" height="605" alt="Hanging and standing spires joined by ropes" loading="lazy"></button></figure>
+    </div>
     </section>
     <section class="wide">
-      <div class="row" style="--sum:3.478">
-        <figure style="--r:1.090"><img src="work/trellis/06.jpg" width="1920" height="1761" alt="Sheet of small temple images" loading="lazy"></figure>
-        <figure style="--r:2.388"><img src="work/trellis/07.jpg" width="1920" height="804" alt="Three sketches of the player home" loading="lazy"></figure>
+      <h2>House design</h2>
+      <p>Three versions of the player home.</p>
+      <div class="row homes" style="--sum:2.104">
+      <figure style="--r:0.609"><button type="button" data-look aria-label="Open larger: On a stone base"><img src="work/trellis/scenes/house-1.webp" width="412" height="676" alt="A small white house on a stone base at the edge of a cliff" loading="lazy"></button><figcaption><b>On a stone base</b></figcaption></figure>
+      <figure style="--r:0.609"><button type="button" data-look aria-label="Open larger: Tall and narrow"><img src="work/trellis/scenes/house-2.webp" width="449" height="737" alt="A tall narrow house with a path winding down the cliff" loading="lazy"></button><figcaption><b>Tall and narrow</b></figcaption></figure>
+      <figure style="--r:0.885"><button type="button" data-look aria-label="Open larger: Old and overgrown"><img src="work/trellis/scenes/house-3.webp" width="674" height="762" alt="An old house covered in plants, with a tall chimney and a terrace" loading="lazy"></button><figcaption><b>Old and overgrown</b></figcaption></figure>
       </div>
     </section>
   </article>
@@ -1012,7 +1063,7 @@
 <script src="lab.js"></script>
 <script src="fixes.js"></script>
 <script src="ships.js"></script>
-<script src="site.js"></script>
+<script src="site.js?v=3"></script>
 <script type="module" src="scene.js"></script>
 </body>
 </html>
