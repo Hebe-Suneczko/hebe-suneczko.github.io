@@ -266,6 +266,17 @@ function route() {
 }
 addEventListener('hashchange', route);
 
+// YouTube is contacted only when a film's Play button is pressed.
+page.addEventListener('click', e => {
+  const b = e.target.closest('[data-film]'); if (!b) return;
+  const film = document.createElement('iframe');
+  film.src = `https://www.youtube-nocookie.com/embed/${b.dataset.film}?autoplay=1&rel=0`;
+  film.title = b.getAttribute('aria-label').replace('Play the film: ', '');
+  film.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; film.allowFullscreen = true;
+  film.referrerPolicy = 'strict-origin-when-cross-origin';
+  b.replaceWith(film); film.focus();
+});
+
 // Concept pictures open large, one at a time. Arrow keys and the buttons move through all of them.
 const look = $('look'), views = () => [...page.querySelectorAll('[data-look]')];
 let view = 0;

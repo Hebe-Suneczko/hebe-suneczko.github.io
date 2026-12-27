@@ -169,6 +169,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.games button span,.games button svg{transition:none!important}}
 .games button:active span{transform:translate(-50%,-50%) scale(.95)}
+/* A YouTube film: a still with a Play box, swapped for the player when pressed. */
+.film{aspect-ratio:16/9;margin-top:36px;background:#000}
+.film button{position:relative;display:block;width:100%;height:100%;padding:0;overflow:hidden}
+.film img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .3s}
+.film button:hover img{transform:scale(1.02);filter:brightness(.7)}
+.film span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.42em;padding:.85em 1.25em;border:.3em solid #000;background:#fff;color:#000;font:600 clamp(17px,1.6vw,24px)/1 var(--display);white-space:nowrap}
+.film svg{width:1.05em;height:.75em;fill:none;stroke:currentColor;stroke-width:3;transition:transform .25s}
+.film button:is(:hover,:focus-visible) svg{transform:translateX(.25em)}
+.film iframe{display:block;width:100%;height:100%;border:0}
 .games figcaption{margin-top:14px;color:var(--dim)}
 .games small{display:block;font:14px/1.7 var(--mono)}
 .games b{display:block;color:var(--ink);font-weight:500;font-size:19px}
