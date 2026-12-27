@@ -29,6 +29,44 @@ const box = $('projects'), peek = $('peek');
 const pic = peek.querySelector('img'), cap = peek.querySelector('figcaption');
 let kind = 'all', active = null;
 
+// Pictures are fetched a little ahead of the visitor, never on a connection that asks to save data.
+const thrifty = navigator.connection?.saveData;
+const loaded = img => img.complete || new Promise(done => { img.onload = img.onerror = done; });
+// Pointing at a project fetches its opening picture before the click.
+const warmed = new Set();
+function warm(p) {
+  if (thrifty || p.lock || warmed.has(p.page)) return;
+  warmed.add(p.page);
+  const top = $(p.page).content.querySelector('.top :is(img,video)');
+  if (!top) return;
+  const img = new Image();
+  if (top.srcset) { img.sizes = top.sizes; img.srcset = top.srcset; }
+  img.src = top.poster || top.getAttribute('src');
+}
+// Once the opening picture is in, the rest of the page follows from top to bottom, two at a time.
+async function fetchAhead() {
+  if (thrifty) return;
+  const top = page.querySelector('.top img'), rest = [...page.querySelectorAll('img[loading=lazy]')];
+  await Promise.race([top ? loaded(top) : 0, new Promise(r => setTimeout(r, 4000))]);
+  const lane = async () => {
+    for (let img; (img = rest.shift()) && img.isConnected;) {
+      if (img.complete && img.naturalWidth) continue;
+      img.fetchPriority = 'low'; img.loading = 'eager';
+      await loaded(img);
+    }
+  };
+  lane(); lane();
+}
+// The small covers on the home page wait until everything else there has arrived, and pause while a project is open.
+addEventListener('load', () => setTimeout(async () => {
+  if (thrifty) return;
+  for (const p of PROJECTS) {
+    while (open) await new Promise(done => addEventListener('page', done, { once: true }));
+    const img = new Image(); img.fetchPriority = 'low'; img.src = `img/${p.i}.jpg`;
+    await loaded(img);
+  }
+}, 1500));
+
 function draw() {
   hide();
   box.innerHTML = PROJECTS.filter(p => kind === 'all' || p.k === kind).map(p =>
@@ -60,7 +98,7 @@ function show(a, x, y) {
     active?.classList.remove('on');
     active = a; a.classList.add('on'); box.classList.add('busy');
     const p = PROJECTS.find(p => p.i === a.dataset.i);
-    pic.src = `img/${p.i}.jpg`; cap.textContent = `${p.r}, ${p.y}`;
+    pic.src = `img/${p.i}.jpg`; warm(p); cap.textContent = `${p.r}, ${p.y}`;
     dispatchEvent(new Event('active'));
   }
   const w = peek.offsetWidth, h = peek.offsetHeight;
@@ -224,6 +262,7 @@ function route() {
   scrollTo({ top: 0, behavior: 'instant' });
   page.querySelector('h1').focus({ preventScroll: true });
   page.querySelectorAll('video[loop]').forEach(v => { if (!calm) seen.observe(v); else if (!v.closest('.wipe')) v.controls = true; });
+  fetchAhead();
 }
 addEventListener('hashchange', route);
 
