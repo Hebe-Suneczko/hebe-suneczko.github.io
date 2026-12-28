@@ -303,7 +303,7 @@ addEventListener('hashchange', () => look.close());
 // Playable ads run in a sandboxed frame, one at a time, and only after Play is pressed.
 // When a game wants to open the app store it sends a message, and the choice is shown under the game.
 const play = $('play'), stage = play.querySelector('.stage'), end = play.querySelector('.end');
-let game = '';
+let game = '', visited = -2000;
 // The arrows move the row of games by whole cards and switch off at either end.
 page.addEventListener('click', e => {
   const b = e.target.closest('[data-slide]'); if (!b) return;
@@ -359,6 +359,8 @@ addEventListener('message', e => {
   const url = e.source === stage.firstChild?.contentWindow && e.data?.store;
   if (typeof url !== 'string' || !/^https:\/\/((apps\.apple|play\.google)\.com|helmetbuddies\.pl)\//.test(url)) return;
   $('play-store').href = url; end.hidden = false;
+  // Helmet Buddies buttons open the site at once, in a new tab. The link under the game stays for browsers that block it.
+  if (url.startsWith('https://helmetbuddies.pl/') && e.timeStamp - visited > 1500) { visited = e.timeStamp; window.open(url, '_blank', 'noopener'); }
 });
 $('play-again').addEventListener('click', start);
 $('play-close').addEventListener('click', () => play.close());
