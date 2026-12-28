@@ -304,6 +304,19 @@ addEventListener('hashchange', () => look.close());
 // When a game wants to open the app store it sends a message, and the choice is shown under the game.
 const play = $('play'), stage = play.querySelector('.stage'), end = play.querySelector('.end');
 let game = '';
+// The arrows move the row of games by whole cards and switch off at either end.
+page.addEventListener('click', e => {
+  const b = e.target.closest('[data-slide]'); if (!b) return;
+  const row = page.querySelector('.games'), card = row.children[1].offsetLeft - row.children[0].offsetLeft;
+  row.scrollBy({ left: b.dataset.slide * card * Math.max(1, Math.floor(row.clientWidth / card) - 1), behavior: calm ? 'instant' : 'smooth' });
+});
+function edges() {
+  const row = page.querySelector('.games'); if (!row) return;
+  const [back, on] = page.querySelectorAll('[data-slide]');
+  back.disabled = row.scrollLeft < 8; on.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8;
+}
+page.addEventListener('scroll', e => { if (e.target.classList?.contains('games')) edges(); }, true);
+addEventListener('page', edges); addEventListener('resize', edges);
 // An upright-only game needs about 800 pixels of height, so on a lower screen it is drawn at that size and scaled down.
 new ResizeObserver(() => stage.style.setProperty('--k', Math.min(1, stage.clientHeight / 800 || 1))).observe(stage);
 async function start() {
@@ -313,7 +326,9 @@ async function start() {
   try {
     const file = await fetch(`play/${id}.bin`);
     if (!file.ok) throw 0;
-    html = new TextDecoder().decode(await unseal(key, new Uint8Array(await file.arrayBuffer())));
+    let data = new Uint8Array(await unseal(key, new Uint8Array(await file.arrayBuffer())));
+    if (data[0] === 0x1f && data[1] === 0x8b) data = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    html = new TextDecoder().decode(data);
   } catch { if (wait.isConnected) wait.textContent = 'The game did not load. Close it and try again.'; return; }
   if (!wait.isConnected) return;   // closed or restarted while loading
   const frame = document.createElement('iframe');
@@ -337,12 +352,12 @@ page.addEventListener('click', e => {
   if (!b) return;
   game = b.dataset.play; stage.toggleAttribute('data-tall', 'tall' in b.dataset);
   $('play-name').textContent = b.parentNode.querySelector('b').textContent;
-  $('play-store').textContent = 'Get ' + b.dataset.app + ' ↗';
+  $('play-store').textContent = (b.dataset.app === 'Helmet Buddies' ? 'Visit ' : 'Get ') + b.dataset.app + ' ↗';
   play.showModal(); start();
 });
 addEventListener('message', e => {
   const url = e.source === stage.firstChild?.contentWindow && e.data?.store;
-  if (typeof url !== 'string' || !/^https:\/\/(apps\.apple|play\.google)\.com\//.test(url)) return;
+  if (typeof url !== 'string' || !/^https:\/\/((apps\.apple|play\.google)\.com|helmetbuddies\.pl)\//.test(url)) return;
   $('play-store').href = url; end.hidden = false;
 });
 $('play-again').addEventListener('click', start);
