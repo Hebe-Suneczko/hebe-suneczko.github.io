@@ -21,6 +21,9 @@ const PROJECTS = [
   { t: 'Temple Run 2', y: 2015, k: 'game', r: 'Concept, level, UI and 3D art', i: 'temple', page: 'temple-run-2' },
   { t: 'Highnoon 1/2', y: 2010, k: 'ui', r: 'UI/UX and graphic design', i: 'highnoon', page: 'highnoon' },
 ];
+// Playable Ads is open to everyone until 2 January 2027, 16:00 in Warsaw. After that the password is needed again.
+const free = Date.now() < Date.UTC(2027, 0, 2, 15);
+if (free) PROJECTS.forEach(p => { p.lock = false; });
 const link = p => '#' + p.page;
 const LOCK = '<svg class="lock" viewBox="3.5 .8 17 21.2" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="10" width="16" height="12" rx="2.5" fill="currentColor"/></svg>';
 const $ = id => document.getElementById(id);
@@ -222,6 +225,7 @@ let back = 0, open = null;
 // Password for a locked project. The games are stored encrypted, and the password makes the key that opens them.
 let key = null;
 const bytes = hex => Uint8Array.from(hex.match(/../g), h => parseInt(h, 16));
+if (free) key = crypto.subtle.importKey('raw', bytes('4b287410b943acb729a2142b3557a0d84ccd3970caa9167e3c9ddcb5de771164'), 'AES-GCM', false, ['decrypt']);
 const unseal = (k, b) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
 async function unlock(password) {
   const { salt, rounds, check } = await (await fetch('play/lock.json')).json();
@@ -326,7 +330,7 @@ async function start() {
   try {
     const file = await fetch(`play/${id}.bin`);
     if (!file.ok) throw 0;
-    let data = new Uint8Array(await unseal(key, new Uint8Array(await file.arrayBuffer())));
+    let data = new Uint8Array(await unseal(await key, new Uint8Array(await file.arrayBuffer())));
     if (data[0] === 0x1f && data[1] === 0x8b) data = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
     html = new TextDecoder().decode(data);
   } catch { if (wait.isConnected) wait.textContent = 'The game did not load. Close it and try again.'; return; }
